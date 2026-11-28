@@ -1,0 +1,21 @@
+/* Ajustes solo para el lienzo. No cambian el diseño del sitio.
+   En guidelia.com.ar algunas medidas dependen del alto de la ventana del navegador.
+   Acá quedan fijas como en una pantalla de 1440 × 900, la misma con la que se copió la web. */
+:root { --alto-cab: 75px; }
+
+/* «Pagás para que entren»: cada momento ocupa el 74 % del alto de la pantalla */
+@media (min-width: 901px) {
+  .dia-paso { min-height: 666px; }
+}
+
+/* Conversación del costado que cambia según el momento elegido (igual que en la web) */
+.lienzo-on { display: contents; }
+.lienzo-on > * { flex-shrink: 0; }
+.lienzo-off { display: none !important; }
+
+/* «Probá cómo se vería con tu marca»: en la web la sección queda fija mientras se baja.
+   En el lienzo se muestra la pantalla fija, una sola vez. */
+@media (min-width: 901px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .perso-escena { height: auto; }
+  .perso-pegado { position: relative; top: 0; height: 825px; }
+}
