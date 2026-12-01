@@ -95,6 +95,12 @@ body{margin:0}
 @media (max-width:1120px){.encabezado .envoltura,.encabezado.encabezado--pill .envoltura{height:56px}.encabezado .envoltura > .btn,.encabezado.encabezado--pill .envoltura > .btn{height:40px;padding:0 16px}}
 @media (max-width:420px){.encabezado .logo svg,.encabezado.encabezado--pill .logo svg{height:20px}}
 @media (prefers-reduced-motion:reduce){.encabezado .envoltura,.encabezado .envoltura::before{transition:none}}
+/* Al bajar (1-dic-2026): la píldora se angosta y queda apenas transparente */
+.encabezado .envoltura{transition:box-shadow .4s ease,max-width .45s cubic-bezier(.2,.8,.2,1)}
+.encabezado.encabezado--pill .envoltura::before{opacity:.9}
+.encabezado.encabezado--pill .envoltura{-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+@media (min-width:1121px){.encabezado.encabezado--pill .envoltura{max-width:1000px}.encabezado .nav{transition:gap .45s cubic-bezier(.2,.8,.2,1)}.encabezado.encabezado--pill .nav{gap:26px}}
+@media (prefers-reduced-motion:reduce){.encabezado .envoltura,.encabezado .nav{transition:none}}
 
 /* Pie sin línea de corte (1-dic-2026): arranca del tono en que termina la sección de arriba */
 .pie{border-top:0;background:linear-gradient(180deg,#04141B 0%,#082331 70%,#0A2735 100%)}
