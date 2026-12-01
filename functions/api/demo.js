@@ -4,7 +4,7 @@ import { json, error, leerJson, origenValido, telefonoValido, emailValido, limpi
 const DESTINO_POR_DEFECTO = "agustin@guidelia.com.ar";
 
 const VISITAS = ["Menos de 5.000", "De 5.000 a 10.000", "De 10.000 a 30.000", "Más de 30.000"];
-const PLATAFORMAS = ["WooCommerce", "Tiendanube", "Shopify", "Otra"];
+const PLATAFORMAS = ["WooCommerce", "Tiendanube", "Shopify", "VTEX", "PrestaShop", "Magento", "Otra"];
 
 export async function onRequestPost({ request, env, waitUntil }) {
   if (!origenValido(request)) return error("origen", "Solicitud no permitida.", 403);
