@@ -440,20 +440,30 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 .g-teaser span svg{width:18px;height:18px}
 
 /* Shopping Intelligence: el círculo */
-.g-ciclo{position:relative;width:280px;height:280px;margin:40px auto 0}
-.g-aro{position:absolute;inset:0;width:100%;height:100%}
-.g-giro{transform-origin:140px 140px;animation:gGira 12s linear infinite}
+.g-ciclo{position:relative;width:300px;height:300px;margin:36px auto 0}
+.g-ciclo::before{content:"";position:absolute;inset:40px;border-radius:50%;background:radial-gradient(circle,rgba(143,221,245,.22) 0%,rgba(143,221,245,.06) 45%,rgba(143,221,245,0) 70%);filter:blur(6px)}
+.g-aro{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.g-giro{transform-origin:150px 150px;animation:gGira 12s linear infinite}
 @keyframes gGira{to{transform:rotate(360deg)}}
-.g-nodo{position:absolute;width:104px;text-align:center;font-size:13px;font-weight:600;line-height:1.25;color:#DCECF2;transform:translate(-50%,-24px)}
-.g-nodo i{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 6px;border-radius:50%;background:#FFFFFF;color:var(--pet);box-shadow:0 10px 24px rgba(0,0,0,.3)}
-.g-nodo i svg{width:22px;height:22px}
-/* Cada nodo se pone rojo cuando el arco que gira pasa por él (vuelta de 12 s) */
-.g-nodo i{animation:gNodo 12s linear infinite}
-.g-nodo.n1 i{animation-delay:-2.3s}
-.g-nodo.n2 i{animation-delay:-10.3s}
-.g-nodo.n3 i{animation-delay:-6.3s}
-@keyframes gNodo{0%,26%,100%{background:#FFFFFF;color:#0E4A62;box-shadow:0 10px 24px rgba(0,0,0,.3)}3%,18%{background:#E8383B;color:#FFFFFF;box-shadow:0 10px 26px rgba(242,56,59,.45)}}
-.g-ciclo-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:130px;text-align:center;font-size:17px;line-height:1.25;font-weight:600;letter-spacing:-.01em;color:#FFFFFF;background:linear-gradient(100deg,#FFFFFF 0%,#FFFFFF 35%,#8FDDF5 50%,#FFFFFF 65%,#FFFFFF 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:gCicloTxt 6s ease-in-out infinite}
+/* Nodos: anillo de vidrio, ícono en círculo, número y etiqueta en píldora */
+.g-nodo{position:absolute;width:120px;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-36px)}
+.g-nodo-a{position:relative;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 18px 40px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+.g-nodo-a i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#FFFFFF,#E3F3F9);color:var(--pet);box-shadow:0 6px 16px rgba(4,20,27,.35)}
+.g-nodo-a i svg{width:24px;height:24px}
+.g-nodo-a b{position:absolute;top:-2px;right:-2px;width:24px;height:24px;border-radius:50%;background:#061A23;border:1px solid rgba(255,255,255,.3);color:#FFFFFF;font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.g-nodo > span{margin-top:9px;padding:5px 12px;border-radius:999px;background:rgba(6,26,35,.65);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:13px;font-weight:600;line-height:1.2;color:#FFFFFF;white-space:nowrap}
+/* Cada nodo se enciende en rojo cuando el arco que gira pasa por él (vuelta de 12 s) */
+.g-nodo-a i{animation:gNodo 12s linear infinite}
+.g-nodo-a{animation:gHalo 12s linear infinite}
+.g-nodo.n1 .g-nodo-a,.g-nodo.n1 .g-nodo-a i{animation-delay:-2.3s}
+.g-nodo.n2 .g-nodo-a,.g-nodo.n2 .g-nodo-a i{animation-delay:-10.3s}
+.g-nodo.n3 .g-nodo-a,.g-nodo.n3 .g-nodo-a i{animation-delay:-6.3s}
+@keyframes gNodo{0%,26%,100%{background:linear-gradient(160deg,#FFFFFF,#E3F3F9);color:#0E4A62}3%,18%{background:linear-gradient(160deg,#FF5A5D,#D42A2D);color:#FFFFFF}}
+@keyframes gHalo{0%,26%,100%{box-shadow:0 18px 40px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25),0 0 0 0 rgba(242,56,59,0)}3%,18%{box-shadow:0 18px 40px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25),0 0 0 8px rgba(242,56,59,.16),0 0 34px 4px rgba(242,56,59,.35)}}
+.g-ciclo-ch{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-30px 0 0 -15px;color:#8FDDF5;filter:drop-shadow(0 0 10px rgba(143,221,245,.7));animation:gLate 3s ease-in-out infinite}
+.g-ciclo-ch svg{width:100%;height:100%}
+@keyframes gLate{0%,100%{transform:scale(.9);opacity:.8}50%{transform:scale(1.08);opacity:1}}
+.g-ciclo-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin-top:20px;width:110px;text-align:center;font-size:16px;line-height:1.25;font-weight:600;letter-spacing:-.01em;color:#FFFFFF;background:linear-gradient(100deg,#FFFFFF 0%,#FFFFFF 35%,#8FDDF5 50%,#FFFFFF 65%,#FFFFFF 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:gCicloTxt 6s ease-in-out infinite}
 @keyframes gCicloTxt{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 .g-pil{margin-top:28px;display:grid;gap:10px;padding:0 20px}
 .g-pil article{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding:18px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
@@ -631,14 +641,27 @@ a{color:#0E4A62}a:hover{color:#072C3B}
         <p class="g-baj">Cada conversación con tus compradores se convierte en ventas y en una tienda que mejora cada mes.</p>
       </div>
       <div class="g-ciclo" aria-hidden="true">
-        <svg class="g-aro" viewBox="0 0 280 280" fill="none">
-          <circle cx="140" cy="140" r="104" stroke="rgba(255,255,255,.16)" stroke-width="2" stroke-dasharray="3 7"></circle>
-          <g class="g-giro"><path d="M140 36a104 104 0 0 1 90 52" stroke="url(#g-arco)" stroke-width="3" stroke-linecap="round"></path><circle cx="230" cy="88" r="5" fill="#8FDDF5"></circle></g>
-          <defs><linearGradient id="g-arco" x1="140" y1="36" x2="230" y2="88" gradientUnits="userSpaceOnUse"><stop stop-color="#8FDDF5" stop-opacity="0"></stop><stop offset="1" stop-color="#8FDDF5"></stop></linearGradient></defs>
+        <svg class="g-aro" viewBox="0 0 300 300" fill="none">
+          <defs>
+            <linearGradient id="g-aro-g" x1="0" y1="0" x2="300" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#8FDDF5" stop-opacity=".55"></stop><stop offset=".5" stop-color="#4FB8E0" stop-opacity=".2"></stop><stop offset="1" stop-color="#8FDDF5" stop-opacity=".55"></stop></linearGradient>
+            <linearGradient id="g-arco" x1="150.0" y1="46.0" x2="240.1" y2="98.0" gradientUnits="userSpaceOnUse"><stop stop-color="#8FDDF5" stop-opacity="0"></stop><stop offset=".7" stop-color="#8FDDF5"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+            <filter id="g-brillo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
+          </defs>
+          <circle cx="150" cy="150" r="128" stroke="rgba(255,255,255,.06)" stroke-width="1"></circle>
+          <circle cx="150" cy="150" r="104" stroke="url(#g-aro-g)" stroke-width="1.5"></circle>
+          <circle cx="150" cy="150" r="78" stroke="rgba(255,255,255,.1)" stroke-width="1" stroke-dasharray="2 6"></circle>
+          <path d="M-4 -5L3 0L-4 5" transform="translate(240.1 98.0) rotate(60)" stroke="#8FDDF5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"></path><path d="M-4 -5L3 0L-4 5" transform="translate(150.0 254.0) rotate(180)" stroke="#8FDDF5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"></path><path d="M-4 -5L3 0L-4 5" transform="translate(59.9 98.0) rotate(300)" stroke="#8FDDF5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"></path>
+          <g class="g-giro">
+            <path d="M150.0 46.0A104 104 0 0 1 240.1 98.0" stroke="#8FDDF5" stroke-width="6" stroke-linecap="round" opacity=".45" filter="url(#g-brillo)"></path>
+            <path d="M150.0 46.0A104 104 0 0 1 240.1 98.0" stroke="url(#g-arco)" stroke-width="3" stroke-linecap="round"></path>
+            <circle cx="240.1" cy="98.0" r="9" fill="#8FDDF5" opacity=".35" filter="url(#g-brillo)"></circle>
+            <circle cx="240.1" cy="98.0" r="4.5" fill="#FFFFFF"></circle>
+          </g>
         </svg>
-        <div class="g-nodo n1" style="left:50%;top:12.9%"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></i>Asesor</div>
-        <div class="g-nodo n2" style="left:82.2%;top:68.6%"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></i>Información</div>
-        <div class="g-nodo n3" style="left:17.8%;top:68.6%"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5.5-5.5 3.5 3.5L20 8"></path><path d="M14.5 8H20v5.5"></path></svg></i>Mejora</div>
+        <div class="g-nodo n1" style="left:50.0%;top:15.3%"><span class="g-nodo-a"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></i><b>1</b></span><span>Asesor</span></div>
+        <div class="g-nodo n2" style="left:80.0%;top:67.3%"><span class="g-nodo-a"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></i><b>2</b></span><span>Información</span></div>
+        <div class="g-nodo n3" style="left:20.0%;top:67.3%"><span class="g-nodo-a"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5.5-5.5 3.5 3.5L20 8"></path><path d="M14.5 8H20v5.5"></path></svg></i><b>3</b></span><span>Mejora</span></div>
+        <span class="g-ciclo-ch"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.2 4.9 10.6 12 12-7.1 1.4-11.1 5.8-12 12-.9-6.2-4.9-10.6-12-12C7.1 10.6 11.1 6.2 12 0Z"></path></svg></span>
         <div class="g-ciclo-c">Cada vuelta<br>vende mejor</div>
       </div>
       <div class="g-pil">
@@ -965,7 +988,6 @@ Component = class extends GdPrevEnvioMovil {
       });
   }
 };
-
 </script>
 </body>
 </html>
