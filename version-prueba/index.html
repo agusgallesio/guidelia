@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guidelia | Asesor de compras con IA (versión de prueba)</title>
+<script src="/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;family=DM+Serif+Display&amp;display=swap">
+<style>
+body{margin:0;background:#061A23}
+a{color:#0E4A62}a:hover{color:#072C3B}
+.g{--ink:#0B2833;--pet:#0E4A62;--noche:#061A23;--gris:#F2F6F8;--linea:#E3EAEE;--mut:#51666F;--rojo:#E8383B;--ease:cubic-bezier(.22,1,.36,1);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:#FFFFFF;max-width:480px;margin:0 auto;position:relative;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.g *,.g *::before,.g *::after{box-sizing:border-box}
+.g svg{display:block}
+.g h1,.g h2,.g h3{color:inherit}
+.g-in{padding:0 20px}
+.g-h2{margin:0;font-size:31px;line-height:1.12;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.g-eye{margin:0 0 12px;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--pet)}
+.g-hero .g-eye,.g-planes .g-eye,.g-cierre .g-eye{color:#8FD3EA}
+.g-baj{margin:14px 0 0;font-size:17px;line-height:1.6;color:var(--mut)}
+.g-centro{text-align:center}
+.g-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;border-radius:999px;border:0;font:inherit;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease)}
+.g-btn:active{transform:scale(.98)}
+.g-btn--blanco{background:#FFFFFF;color:var(--noche)}
+.g-btn--blanco:hover{color:var(--noche)}
+.g-btn--rojo{background:var(--rojo);color:#FFFFFF;box-shadow:0 10px 26px rgba(242,56,59,.32)}
+.g-btn--rojo:hover{color:#FFFFFF}
+.g-btn--borde{background:transparent;color:var(--ink);border:1.5px solid #C9D6DC}
+.g-ok{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0 0;font-size:15px}
+.g-ok svg{width:18px;height:18px}
+.g-rev{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.g-rev.vis{opacity:1;transform:none}
+.g-sin-anim .g-rev{opacity:1;transform:none}
+
+/* Franja y barra */
+.g-bar{position:sticky;top:0;z-index:40;height:68px;margin-bottom:-68px;padding:10px 12px 0;pointer-events:none}
+.g-bar-in{position:relative;isolation:isolate;display:flex;align-items:center;gap:8px;height:52px;padding:0 6px 0 18px;pointer-events:auto}
+.g-bar-in::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:999px;background:radial-gradient(40% 140% at 88% 0%,rgba(60,143,179,.38),rgba(60,143,179,0) 70%),radial-gradient(35% 160% at 6% 100%,rgba(28,98,128,.55),rgba(28,98,128,0) 70%),linear-gradient(180deg,rgba(12,58,77,.8),rgba(6,26,35,.8));-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 12px 32px rgba(4,20,27,.32),inset 0 0 0 1px rgba(255,255,255,.08);opacity:0;transform:scale(1.04,1.12);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.g-bar.pill .g-bar-in::before,.g-bar:has(~ .g-menu) .g-bar-in::before{opacity:1;transform:none}
+.g-bar-in img{height:20px;width:auto}
+.g-bar-btn{margin-left:auto;display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;background:var(--rojo);color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:0 8px 20px rgba(242,56,59,.32)}
+.g-bar-btn:hover{color:#FFFFFF}
+.g-menu-btn{width:40px;height:40px;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#FFFFFF;display:grid;place-items:center;cursor:pointer}
+.g-menu-btn svg{width:20px;height:20px}
+.g-menu{position:fixed;top:72px;left:12px;right:12px;z-index:39;max-width:456px;margin:0 auto;padding:4px 20px 20px;border-radius:24px;background:linear-gradient(180deg,#0C3A4D,#061A23);box-shadow:0 24px 48px -12px rgba(4,20,27,.5),inset 0 0 0 1px rgba(255,255,255,.08);display:grid;animation:gBaja .35s var(--ease)}
+.g-menu a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);color:#FFFFFF;font-size:18px;text-decoration:none}
+.g-menu a svg{width:18px;height:18px;color:#7FA3B1}
+.g-menu .g-btn{margin-top:18px;border-bottom:0;justify-content:center;color:#FFFFFF}
+
+/* Hero oscuro */
+.g-hero{position:relative;overflow:hidden;padding:104px 0 52px;color:#FFFFFF;background:radial-gradient(70% 38% at 85% 8%,rgba(79,166,196,.35),rgba(79,166,196,0) 70%),radial-gradient(60% 30% at 10% 62%,rgba(242,56,59,.22),rgba(242,56,59,0) 70%),linear-gradient(180deg,#061A23 0%,#0A2E3D 55%,#061A23 100%)}
+.g-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-family:'DM Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#DCECF2}
+.g-chip i{width:20px;height:20px;border-radius:50%;background:var(--rojo);display:grid;place-items:center}
+.g-chip i svg{width:10px;height:10px;color:#FFFFFF}
+.g-h1{margin:0;font-size:43px;line-height:1.08;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+.g-h1 span{background:linear-gradient(90deg,#7FD3F0 0%,#B9B4F0 17%,#FF7A7D 33%,#7FD3F0 50%,#B9B4F0 67%,#FF7A7D 83%,#7FD3F0 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gFluye 6s linear infinite}
+@keyframes gFluye{from{background-position:0 0}to{background-position:100% 0}}
+.g-hero .g-baj{color:#BFD6DF;margin-top:16px}
+.g-rubro{margin:6px 0 0;font-size:17px;color:#BFD6DF}
+.g-rubro b{color:#F2383B;font-weight:700;display:inline-block;animation:gRub .5s var(--ease)}
+.g-hero .g-btn{margin-top:30px}
+.g-hero .g-ok{color:#DCECF2}
+.g-hero .g-ok svg{color:#7FD3A8}
+
+/* Demo del asesor */
+.g-demo{position:relative;margin:40px 16px 0}
+.g-demo::before{content:"";position:absolute;inset:40px -40px -20px;background:radial-gradient(50% 50% at 50% 50%,rgba(79,166,196,.35),rgba(79,166,196,0) 70%);filter:blur(10px);z-index:0}
+.g-tel{position:relative;z-index:1;border-radius:30px;padding:8px;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.g-chat{border-radius:23px;overflow:hidden;background:#FFFFFF;color:var(--ink)}
+.g-tienda{display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 16px;background:#FFFFFF;border-bottom:1px solid var(--linea)}
+.g-tienda > span:first-child{font-family:'DM Serif Display',Georgia,serif;font-size:21px;line-height:1;color:#1E1B19;letter-spacing:-.01em}
+.g-carro{position:relative;width:26px;height:26px;color:#1E1B19}
+.g-carro svg{width:24px;height:24px}
+.g-carro b{position:absolute;top:-6px;right:-8px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#1E1B19;color:#FFFFFF;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid #FFFFFF;animation:gPop .45s var(--ease)}
+.g-prod span s{margin-left:6px;font-size:11.5px;font-weight:500;color:#8A9AA0}
+.g-ch{display:flex;align-items:center;gap:11px;padding:12px 14px;background:var(--pet);color:#FFFFFF}
+.g-av{position:relative;flex:none;width:36px;height:36px;border-radius:50%;background:#FFFFFF;color:var(--pet);display:grid;place-items:center}
+.g-av svg{width:16px;height:16px}
+.g-av::after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#35C47F;border:2px solid var(--pet)}
+.g-ch b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.g-ch small{display:block;font-size:12.5px;line-height:1.3;color:#BFE3F0}
+.g-ej{margin-left:auto;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);font-family:'DM Mono',ui-monospace,monospace;font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#DCECF2}
+.g-cb{height:420px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:10px 12px 12px;background:#F6F9FA;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40px);mask-image:linear-gradient(180deg,transparent 0,#000 40px)}
+.g-cb > *{flex-shrink:0}
+.g-m{max-width:86%;margin-top:8px;padding:10px 13px;border-radius:18px;font-size:15px;line-height:1.45;animation:gSube .42s var(--ease)}
+.g-m.c{align-self:flex-end;background:var(--pet);color:#FFFFFF;border-bottom-right-radius:6px}
+.g-m.a{align-self:flex-start;background:#FFFFFF;border:1px solid var(--linea);border-bottom-left-radius:6px}
+.g-m.a b{color:var(--pet)}
+.g-dots{align-self:flex-start;display:flex;gap:5px;align-items:center;height:38px;margin-top:8px;padding:0 15px;border-radius:18px;border-bottom-left-radius:6px;background:#FFFFFF;border:1px solid var(--linea)}
+.g-dots i{width:7px;height:7px;border-radius:50%;background:#7E949C;animation:gDot 1s infinite}
+.g-dots i:nth-child(2){animation-delay:.15s}
+.g-dots i:nth-child(3){animation-delay:.3s}
+.g-prods{display:flex;gap:8px;margin:8px -12px 0 0;padding-right:12px;overflow-x:auto;scrollbar-width:none;animation:gSube .5s var(--ease)}
+.g-prods::-webkit-scrollbar{display:none}
+.g-prod{flex:0 0 146px;display:grid;gap:4px;padding:7px;border-radius:16px;background:#FFFFFF;border:1px solid var(--linea)}
+.g-prod-f{height:100px;border-radius:11px;background:#F4F1EE;display:grid;place-items:center;overflow:hidden}
+.g-prod-f img{height:88%;mix-blend-mode:darken}
+.g-prod b{font-size:12.5px;font-weight:600;line-height:1.25;padding:0 2px}
+.g-prod span{font-size:13.5px;font-weight:700;padding:0 2px}
+.g-add{position:relative;height:34px;margin-top:2px;border-radius:10px;background:var(--pet);color:#FFFFFF;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;transition:background-color .35s}
+.g-add svg{width:14px;height:14px}
+.g-add.on{background:#1F9D62}
+.g-tap{position:absolute;left:58%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(14,74,98,.3);animation:gTap .7s ease-out both;pointer-events:none}
+.g-okc{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:8px 13px;border-radius:999px;background:#E3F4EB;color:#146B43;font-size:13.5px;font-weight:600;animation:gSube .4s var(--ease)}
+.g-okc svg{width:15px;height:15px}
+.g-ord{align-self:stretch;margin-top:8px;padding:12px;border-radius:16px;background:#FFFFFF;border:1px solid var(--linea);display:grid;gap:14px;animation:gSube .45s var(--ease)}
+.g-ord-h{display:flex;gap:10px;align-items:center}
+.g-ord-h > span:first-child{flex:none;width:44px;height:44px;border-radius:10px;background:#F4F1EE;display:grid;place-items:center}
+.g-ord-h img{height:86%;mix-blend-mode:darken}
+.g-ord-h b{display:block;font-size:13.5px;font-weight:600;line-height:1.3}
+.g-ord-h small{font-size:12px;color:#6A8089}
+.g-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-st span{position:relative;display:grid;justify-items:center;gap:6px;font-size:11px;line-height:1.3;color:#7E949C;text-align:center}
+.g-st span::before{content:"";position:absolute;top:9px;left:-50%;width:100%;height:2px;background:var(--linea)}
+.g-st span:first-child::before{display:none}
+.g-st span.ok::before,.g-st span.ya::before{background:var(--pet)}
+.g-st i{position:relative;z-index:1;width:20px;height:20px;border-radius:50%;background:#FFFFFF;border:2px solid var(--linea);display:grid;place-items:center}
+.g-st i svg{width:11px;height:11px;color:#FFFFFF}
+.g-st span.ok{color:var(--ink)}
+.g-st span.ok i{background:var(--pet);border-color:var(--pet)}
+.g-st span.ya{color:var(--pet);font-weight:700}
+.g-st span.ya i{border-color:var(--pet);box-shadow:0 0 0 4px rgba(14,74,98,.14)}
+.g-st span.ya i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--pet)}
+.g-fm{align-self:flex-start;width:250px;max-width:88%;margin-top:8px;padding:4px 13px;border-radius:16px;background:#FFFFFF;border:1px solid var(--linea);animation:gSube .45s var(--ease)}
+.g-fm div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:13.5px;border-bottom:1px solid #EDF2F4}
+.g-fm div:last-child{border-bottom:0}
+.g-fm span:first-child{color:#6A8089}
+.g-fm span:last-child{font-weight:600}
+.g-cf{padding:10px 12px;border-top:1px solid var(--linea);background:#FFFFFF}
+.g-inp{display:flex;align-items:center;gap:8px;height:46px;padding:0 4px 0 14px;border-radius:999px;border:1px solid #CFDDE3;font-size:14.5px;transition:border-color .25s,box-shadow .25s}
+.g-inp.on{border-color:var(--pet);box-shadow:0 0 0 3px rgba(14,74,98,.12)}
+.g-inp-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;display:flex;align-items:center}
+.g-inp-t.ph{color:#6A8089}
+.g-caret{display:inline-block;width:2px;height:17px;margin-left:1px;background:var(--pet);animation:gBlink 1s steps(1) infinite}
+.g-send{flex:none;width:38px;height:38px;border-radius:50%;background:#C9D8DE;color:#FFFFFF;display:grid;place-items:center;transition:background-color .25s}
+.g-send.on{background:var(--pet)}
+.g-send svg{width:16px;height:16px}
+.g-firma{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-size:11.5px;color:var(--mut)}
+.g-firma img{height:11px;width:auto}
+.g-casos{position:relative;z-index:1;display:flex;justify-content:center;gap:8px;margin-top:16px}
+.g-caso{height:40px;padding:0 15px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#C9DDE5;font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background-color .35s var(--ease),color .35s,border-color .35s}
+.g-caso.on{background:#FFFFFF;border-color:#FFFFFF;color:#061A23}
+.g-plats{margin-top:44px;padding:28px 20px 40px;border-top:1px solid rgba(255,255,255,.08)}
+.g-plats p{margin:0;text-align:center;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8FB0BD}
+.g-plats div{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin-top:16px;color:#E6F0F4;font-size:17px;font-weight:600;letter-spacing:-.01em;opacity:.85}
+
+/* Capítulos con píldora fija */
+.g-sih{font-size:27px;line-height:1.12}
+.g-sibig{display:block;margin-top:.06em;font-size:1.36em;line-height:1.05;letter-spacing:-.045em;background:linear-gradient(100deg,#072C3B 0%,#0E4A62 22%,#2F9FD0 42%,#8FDDF5 50%,#2F9FD0 58%,#0E4A62 78%,#072C3B 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gSiBrillo 9s ease-in-out infinite}
+@keyframes gSiBrillo{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.g-cap-sec{padding:64px 0 24px;background:#FFFFFF}
+.g-pild-w{position:sticky;top:80px;z-index:20;display:flex;justify-content:center;margin:28px 0 8px;pointer-events:none}
+.g-pild{position:relative;display:grid;grid-template-columns:repeat(3,auto);padding:4px;border-radius:999px;background:#FFFFFF;border:1px solid var(--linea);box-shadow:0 10px 30px -12px rgba(7,44,59,.28);pointer-events:auto}
+.g-pild-ind{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:999px;background:#061A23;transition:transform .5s var(--ease),width .5s var(--ease);z-index:0}
+.g-pild button{position:relative;z-index:1;height:40px;padding:0 18px;border:0;background:transparent;border-radius:999px;font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;transition:color .4s var(--ease)}
+.g-pild button.on{color:#FFFFFF}
+.g-pild:not(.listo) button.on{background:#061A23}
+.g-cap{padding:36px 20px 28px;scroll-margin-top:130px}
+.g-cap-i{width:44px;height:44px;border-radius:14px;background:var(--gris);color:var(--pet);display:grid;place-items:center}
+.g-cap-i svg{width:22px;height:22px}
+.g-cap h3{margin:18px 0 0;font-size:23px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.g-cap p{margin:10px 0 0;font-size:16.5px;line-height:1.6;color:var(--mut)}
+.g-mock{margin-top:22px;padding:18px;border-radius:24px;background:var(--gris);overflow:hidden}
+.g-fila{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;margin-top:8px;border-bottom:1px solid var(--linea);color:var(--ink);font-size:17px;text-decoration:none}
+.g-fila:hover{color:var(--pet)}
+.g-fila svg{flex:none;width:20px;height:20px}
+.g-mk-b{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45}
+.g-mk-b.c{margin-left:auto;background:var(--pet);color:#FFFFFF;border-bottom-right-radius:5px}
+.g-mk-b.a{margin-top:8px;background:#FFFFFF;border-bottom-left-radius:5px}
+.g-mk-b b{color:var(--pet)}
+.g-mk-prod{display:flex;align-items:center;gap:12px;margin-top:8px;padding:8px;border-radius:16px;background:#FFFFFF}
+.g-mk-prod > span:first-child{flex:none;width:56px;height:56px;border-radius:12px;background:#F4F1EE;display:grid;place-items:center}
+.g-mk-prod img{height:86%;mix-blend-mode:darken}
+.g-mk-prod b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.g-mk-prod em{display:block;font-style:normal;font-size:14px;font-weight:700}
+.g-mk-prod i{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:10px;background:#1F9D62;color:#FFFFFF;font-style:normal;font-size:12.5px;font-weight:600}
+.g-mk-prod i svg{width:13px;height:13px}
+.g-mk-t{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--mut)}
+.g-mk-t em{font-style:normal;padding:3px 8px;border-radius:999px;background:#FFFFFF;font-family:'DM Mono',ui-monospace,monospace;font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.g-barra{margin-top:14px}
+.g-barra div{display:flex;justify-content:space-between;gap:10px;font-size:14px;line-height:1.35}
+.g-barra div span:last-child{color:var(--mut)}
+.g-barra i{display:block;height:8px;margin-top:6px;border-radius:999px;background:#FFFFFF;overflow:hidden}
+.g-barra i b{display:block;height:100%;border-radius:999px;background:var(--pet);transform-origin:left;transform:scaleX(var(--v));transition:transform 1.2s var(--ease)}
+.g-anim .g-cap:not(.vis) .g-barra i b{transform:scaleX(0)}
+.g-barra.sin i b{background:var(--rojo)}
+.g-ficha{padding:14px;border-radius:16px;background:#FFFFFF}
+.g-ficha small{font-size:12.5px;font-weight:600;color:var(--mut)}
+.g-ficha-c{margin-top:10px;padding:10px 12px;border-radius:12px;border:1.5px dashed #9FB6BF;font-size:14px;line-height:1.45}
+.g-ficha-g{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.g-ficha-g span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#146B43}
+.g-ficha-g span svg{width:14px;height:14px}
+.g-ficha-g b{padding:8px 14px;border-radius:10px;background:var(--pet);color:#FFFFFF;font-size:13px;font-weight:600}
+
+/* Datos */
+.g-datos-sec{padding:72px 0 64px;background:var(--gris)}
+.g-car{display:flex;gap:12px;margin-top:28px;padding:0 20px 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
+.g-car::-webkit-scrollbar{display:none}
+.g-dato{flex:0 0 86%;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;min-height:330px;padding:24px;border-radius:24px;color:#FFFFFF}
+.g-dato{background:radial-gradient(70% 50% at 100% 0%,rgba(79,166,196,.32),rgba(79,166,196,0) 70%),linear-gradient(160deg,#0E4A62,#072C3B)}
+.g-dato b{font-size:64px;line-height:1;font-weight:700;letter-spacing:-.04em}
+.g-dato strong{font-size:20px;line-height:1.3;font-weight:700;color:#FF6B6E}
+.g-dato p{margin:0;font-size:15px;line-height:1.55;color:rgba(255,255,255,.85)}
+.g-dato small{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.8)}
+.g-dato small a{color:#FFFFFF}
+.g-puntos{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.g-puntos i{width:8px;height:8px;border-radius:999px;background:#C5D3D9;transition:width .4s var(--ease),background-color .4s}
+.g-puntos i.on{width:24px;background:#061A23}
+.g-datos-nota{margin:18px 20px 0;text-align:center;font-size:14px;line-height:1.55;color:var(--mut)}
+
+/* Sin riesgo */
+.g-riesgo{padding:72px 0 56px;background:#FFFFFF}
+.g-lista{margin-top:24px;border-top:1px solid var(--linea)}
+.g-li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;padding:18px 0;border-bottom:1px solid var(--linea)}
+.g-li i{width:40px;height:40px;border-radius:12px;background:var(--gris);color:var(--pet);display:grid;place-items:center}
+.g-li i svg{width:20px;height:20px}
+.g-li b{display:block;font-size:17px;font-weight:600;line-height:1.35}
+.g-li span{display:block;margin-top:3px;font-size:15px;line-height:1.5;color:var(--mut)}
+
+/* Planes */
+.g-planes{position:relative;overflow:hidden;padding:72px 0 64px;color:#FFFFFF;background:radial-gradient(80% 30% at 100% 0%,rgba(79,166,196,.28),rgba(79,166,196,0) 70%),linear-gradient(180deg,#061A23,#0A2E3D 60%,#061A23)}
+.g-planes .g-baj{color:#BFD6DF}
+.g-plan{position:relative;margin:16px 20px 0;padding:24px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.g-planes .g-plan:first-of-type{margin-top:28px}
+.g-plan.dest{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+.g-plan-b{position:absolute;top:22px;right:20px;padding:4px 10px;border-radius:999px;background:var(--rojo);color:#FFFFFF;font-family:'DM Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.g-plan h3{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.g-plan > p{margin:8px 0 0;font-size:15.5px;line-height:1.5;color:#C9DDE5}
+.g-plan-p{margin:18px 0 0;font-size:28px;font-weight:500;letter-spacing:-.01em;line-height:1.25}
+.g-plan-p small{display:block;margin-top:2px;font-size:13.5px;font-weight:400;color:#9FBFCB;letter-spacing:0}
+.g-plan .g-btn{margin-top:20px}
+.g-plan .g-btn--borde{color:#FFFFFF;border-color:rgba(255,255,255,.45)}
+.g-plan .g-btn--borde:hover{color:#FFFFFF}
+.g-plan ul{list-style:none;margin:20px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:12px}
+.g-plan li{display:flex;gap:10px;font-size:15px;line-height:1.45;color:#E6F0F4}
+.g-plan li svg{flex:none;width:18px;height:18px;margin-top:2px;color:#7FD3A8}
+.g-planes-pie{margin:24px 20px 0;text-align:center;font-size:14px;line-height:1.7;color:#9FBFCB}
+
+.g-plat{margin-top:44px;text-align:center}
+.g-plat h3{margin:0 0 16px;font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.g-plat p{margin:14px 0 0;font-size:14.5px;line-height:1.55;color:var(--mut)}
+.g-lgmq{overflow:hidden;margin:0 -20px;padding:12px 0 18px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+.g-lgmq-t{display:flex;width:max-content;animation:gLgmq 26s linear infinite}
+.g-lgmq-s{display:flex;gap:14px;padding-right:14px}
+.g-lg{flex:none;width:160px;height:68px;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:16px;background:#FFFFFF;color:#0E4A62;font-weight:700;border:1px solid var(--linea);box-shadow:0 10px 24px -12px rgba(7,44,59,.28)}
+.g-lg svg{max-height:24px;max-width:110px;width:auto}
+.g-lg .g-pl-n{font-size:15px;white-space:nowrap}
+@keyframes gLgmq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.g-lgmq{-webkit-mask-image:none;mask-image:none}.g-lgmq-t{width:auto}.g-lgmq-s{flex-wrap:wrap;justify-content:center;padding-right:0}.g-lgmq-s[aria-hidden]{display:none}}
+
+/* Preguntas */
+.g-faq-sec{padding:72px 0 56px;background:#FFFFFF}
+.g-faq{margin-top:22px}
+.g-faq details{border-bottom:1px solid var(--linea)}
+.g-faq summary{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 0;font-size:18px;line-height:1.45;cursor:pointer;list-style:none}
+.g-faq summary::-webkit-details-marker{display:none}
+.g-faq summary svg{flex:none;width:22px;height:22px;margin-top:2px;transition:transform .4s var(--ease)}
+.g-faq details[open] summary svg{transform:rotate(45deg)}
+.g-faq details p{margin:0 0 22px;font-size:16px;line-height:1.6;color:var(--mut)}
+
+/* Cierre con formulario */
+.g-cierre{position:relative;overflow:hidden;padding:72px 0 56px;color:#FFFFFF;background:radial-gradient(70% 30% at 90% 0%,rgba(79,166,196,.35),rgba(79,166,196,0) 70%),radial-gradient(60% 25% at 0% 40%,rgba(242,56,59,.2),rgba(242,56,59,0) 70%),linear-gradient(180deg,#0A2E3D 0%,#061A23 70%,#04141B 100%)}
+.g-cierre .g-h2{font-size:35px;color:#FFFFFF}
+.g-cierre .g-baj{color:#BFD6DF}
+.g-pasos3{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.g-pasos3 li{display:flex;align-items:center;gap:12px;font-size:15.5px;color:#DCECF2}
+.g-pasos3 b{flex:none;width:28px;height:28px;border-radius:50%;background:#F2383B;color:#FFFFFF;display:grid;place-items:center;font-size:13px;font-weight:700;box-shadow:0 6px 16px rgba(242,56,59,.35)}
+.g-form{margin-top:28px;padding:20px;border-radius:24px;background:#FFFFFF;color:var(--ink);display:grid;gap:14px}
+.g-campo{display:grid;gap:6px}
+.g-campo label{font-size:14px;font-weight:600}
+.g-campo input,.g-campo select{width:100%;height:52px;padding:0 14px;border-radius:12px;border:1px solid #CFDDE3;background:#FFFFFF;font:inherit;font-size:16px;color:var(--ink);appearance:none;-webkit-appearance:none;transition:border-color .2s,box-shadow .2s}
+.g-campo input:focus,.g-campo select:focus{outline:0;border-color:var(--pet);box-shadow:0 0 0 3px rgba(14,74,98,.14)}
+.g-sel{position:relative}
+.g-sel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);pointer-events:none}
+.g-tel2{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px}
+.g-form small{font-size:12.5px;color:#6A8089}
+.g-nota{margin:0;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.45}
+.g-nota.mal{background:#FDECEC;color:#9B1C1F}
+.g-nota.ok{background:#E3F4EB;color:#146B43}
+.g-legal{margin:0;text-align:center;font-size:12.5px;line-height:1.5;color:#6A8089}
+.g-cierre .g-ok{color:#DCECF2}
+.g-cierre .g-ok svg{color:#7FD3A8}
+
+/* Pie */
+.g-pie{padding:8px 20px 140px;background:#04141B;color:#8FB6C5}
+.g-pie details{border-bottom:1px solid rgba(255,255,255,.1)}
+.g-pie summary{display:flex;justify-content:space-between;align-items:center;min-height:60px;font-family:'DM Mono',ui-monospace,monospace;font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#E6F0F4;cursor:pointer;list-style:none}
+.g-pie summary::-webkit-details-marker{display:none}
+.g-pie summary svg{width:20px;height:20px;transition:transform .4s var(--ease)}
+.g-pie details[open] summary svg{transform:rotate(45deg)}
+.g-pie details a{display:block;padding:9px 0;color:#C9DDE5;font-size:15.5px;text-decoration:none}
+.g-pie details div{padding-bottom:12px}
+.g-pie img{height:24px;width:auto;margin-top:32px}
+.g-pie p{margin:16px 0 0;font-size:14px;line-height:1.6}
+.g-pie small{display:block;margin-top:14px;font-size:12.5px}
+
+/* Barra fija: preguntale al asesor */
+.g-preg{position:fixed;left:0;right:0;bottom:0;z-index:35;max-width:480px;margin:0 auto;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none;transition:transform .5s var(--ease),opacity .4s}
+.g-preg.fuera{transform:translateY(120%);opacity:0}
+.g-preg a{pointer-events:auto;display:flex;align-items:center;gap:10px;height:58px;padding:0 6px 0 16px;border-radius:999px;text-decoration:none;color:var(--ink);background:linear-gradient(#FFFFFF,#FFFFFF) padding-box,linear-gradient(110deg,#4FA6C4,#F2383B) border-box;border:2px solid transparent;box-shadow:0 14px 34px -12px rgba(6,26,35,.45)}
+.g-preg a > svg{flex:none;width:20px;height:20px;color:var(--rojo)}
+.g-preg-t{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15.5px;color:#4B6570}
+.g-preg-t::after{content:"";display:inline-block;width:2px;height:16px;margin-left:1px;vertical-align:-3px;background:var(--pet);animation:gBlink 1s steps(1) infinite}
+.g-preg b{flex:none;height:44px;padding:0 16px;border-radius:999px;background:#061A23;color:#FFFFFF;font-size:14.5px;font-weight:600;display:flex;align-items:center}
+
+@keyframes gCorre{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes gSube{from{transform:translateY(10px)}to{transform:none}}
+@keyframes gBaja{from{transform:translateY(-12px)}to{transform:none}}
+@keyframes gRub{from{transform:translateY(8px)}to{transform:none}}
+@keyframes gDot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@keyframes gBlink{50%{opacity:0}}
+@keyframes gPop{0%{transform:scale(.3)}60%{transform:scale(1.2)}100%{transform:none}}
+@keyframes gTap{from{transform:scale(.3);opacity:.9}to{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.g *{animation:none !important;transition:none !important}.g-rev{opacity:1;transform:none}}
+</style>
+</helmet>
+
+<div class="g g-sin-anim" id="g-raiz">
+  <header class="g-bar" id="g-bar">
+   <div class="g-bar-in">
+    <a href="/version-prueba/" aria-label="Guidelia, inicio"><img src="/img/logo-guidelia-sobre-oscuro.svg" alt="Guidelia"></a>
+    <a class="g-bar-btn" href="#demo">Probalo en tu tienda</a>
+    <button type="button" class="g-menu-btn" aria-expanded="{{menuExp}}" aria-label="{{menuLabel}}" onClick="{{menuToggle}}">
+      <sc-if value="{{menuNo}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if>
+      <sc-if value="{{menuAbierto}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if>
+    </button>
+   </div>
+  </header>
+  <sc-if value="{{menuAbierto}}" hint-placeholder-val="{{ false }}">
+    <nav class="g-menu" aria-label="Menú del sitio">
+      <a href="/producto/" onClick="{{menuCerrar}}">Producto<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+      <a href="/shopping-intelligence/" onClick="{{menuCerrar}}">Shopping Intelligence<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+      <a href="/planes/" onClick="{{menuCerrar}}">Planes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+      <a href="/calculadora/" onClick="{{menuCerrar}}">Calculadora<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+      <a href="/blog/" onClick="{{menuCerrar}}">Blog<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+      <a class="g-btn g-btn--rojo" href="#demo" onClick="{{menuCerrar}}">Probalo en tu tienda</a>
+    </nav>
+  </sc-if>
+
+  <main>
+    <section class="g-hero" id="inicio">
+      <div class="g-in g-centro">
+        <h1 class="g-h1">Vendé más con un asesor que atiende <span>a cada cliente</span></h1>
+        <p class="g-baj">Responde con tu catálogo real, recomienda y suma al carrito. A cualquier hora.</p>
+        <p class="g-rubro">Para tiendas de <sc-for list="{{rubros}}" as="r" hint-placeholder-count="1"><sc-if value="{{r.on}}" hint-placeholder-val="{{ true }}"><b>{{r.t}}</b></sc-if></sc-for></p>
+        <a class="g-btn g-btn--blanco" href="#demo">Probalo en tu tienda</a>
+      </div>
+
+      <div class="g-demo" id="asesor">
+        <div class="g-tel">
+          <div class="g-chat" role="img" aria-label="{{chatLabel}}">
+            <div class="g-tienda" aria-hidden="true"><span>Tu tienda</span><span class="g-carro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"></path><path d="M9 8V6.5a3 3 0 0 1 6 0V8"></path></svg><sc-if value="{{carro}}" hint-placeholder-val="{{ true }}"><b>1</b></sc-if></span></div>
+            <div class="g-ch" aria-hidden="true">
+              <span class="g-av"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.9 6.2 4.9 10.6 12 12-7.1 1.4-11.1 5.8-12 12-.9-6.2-4.9-10.6-12-12C7.1 10.6 11.1 6.2 12 0Z"></path></svg></span>
+              <span><b>Asesor de la tienda</b><small>En línea</small></span>
+              <span class="g-ej">Ejemplo</span>
+            </div>
+            <div class="g-cb" aria-hidden="true">
+              <div class="g-m a">¡Hola! ¿Qué estás buscando?</div>
+              <sc-if value="{{u0}}" hint-placeholder-val="{{ true }}"><div class="g-m c">Busco algo para alisar. ¿Qué me conviene?</div></sc-if>
+              <sc-if value="{{u1}}" hint-placeholder-val="{{ false }}"><div class="g-m c">¿Dónde está mi pedido? Es el #4821</div></sc-if>
+              <sc-if value="{{u2}}" hint-placeholder-val="{{ false }}"><div class="g-m c">Tengo un local y quiero comprar por mayor</div></sc-if>
+              <sc-if value="{{dots}}" hint-placeholder-val="{{ false }}"><div class="g-dots"><i></i><i></i><i></i></div></sc-if>
+              <sc-if value="{{a0}}" hint-placeholder-val="{{ true }}"><div class="g-m a">Te recomiendo el <b>cepillo secador alisador</b>: seca y alisa a la vez, con <b>1000 W</b>.</div></sc-if>
+              <sc-if value="{{x0}}" hint-placeholder-val="{{ true }}">
+                <div class="g-prods">
+                  <div class="g-prod"><div class="g-prod-f"><img src="/img/p492.webp" alt=""></div><b>Cepillo secador alisador</b><span>$48.900<s>$78.500</s></span><div class="g-add {{addCls}}"><sc-if value="{{addOk}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Agregado</sc-if><sc-if value="{{addNo}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"></circle><circle cx="17" cy="20" r="1.4"></circle><path d="M3 4h2.5l2.2 11h10.1l2-8H6.6"></path></svg>Agregar</sc-if><sc-if value="{{tap}}" hint-placeholder-val="{{ false }}"><i class="g-tap"></i></sc-if></div></div>
+                  <div class="g-prod"><div class="g-prod-f"><img src="/img/p556.webp" alt=""></div><b>Planchita de titanio</b><span>$69.800</span><div class="g-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"></circle><circle cx="17" cy="20" r="1.4"></circle><path d="M3 4h2.5l2.2 11h10.1l2-8H6.6"></path></svg>Agregar</div></div>
+                </div>
+              </sc-if>
+              <sc-if value="{{f0}}" hint-placeholder-val="{{ true }}"><div class="g-okc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Agregado al carrito · $48.900</div></sc-if>
+              <sc-if value="{{a1}}" hint-placeholder-val="{{ false }}"><div class="g-m a">Tu pedido <b>#4821</b> ya está en camino. Llega el <b>jueves</b>.</div></sc-if>
+              <sc-if value="{{x1}}" hint-placeholder-val="{{ false }}">
+                <div class="g-ord">
+                  <div class="g-ord-h"><span><img src="/img/p492.webp" alt=""></span><span><b>Cepillo secador alisador</b><small>Pedido #4821 · 1 unidad</small></span></div>
+                  <div class="g-st">
+                    <span class="ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></i>Confirmado</span>
+                    <span class="ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></i>Preparado</span>
+                    <span class="ya"><i></i>En camino</span>
+                    <span><i></i>Entregado</span>
+                  </div>
+                </div>
+              </sc-if>
+              <sc-if value="{{a2}}" hint-placeholder-val="{{ false }}"><div class="g-m a">¡Buenísimo! Dejame tus datos y el equipo comercial te escribe con los precios mayoristas.</div></sc-if>
+              <sc-if value="{{x2}}" hint-placeholder-val="{{ false }}"><div class="g-fm"><div><span>Nombre</span><span>Lucía Ferreyra</span></div><div><span>Negocio</span><span>Estudio Norte</span></div><div><span>Ciudad</span><span>Rosario</span></div></div></sc-if>
+              <sc-if value="{{f2}}" hint-placeholder-val="{{ false }}"><div class="g-okc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Consulta enviada a tu equipo</div></sc-if>
+            </div>
+            <div class="g-cf" aria-hidden="true">
+              <div class="g-inp {{inOn}}"><span class="g-inp-t {{inPh}}">{{inTxt}}<sc-if value="{{typing}}" hint-placeholder-val="{{ false }}"><i class="g-caret"></i></sc-if></span><span class="g-send {{inOn}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"></path></svg></span></div>
+              <div class="g-firma"><span>Asesor IA impulsado por</span><img src="/img/logo-guidelia.svg" alt="Guidelia"></div>
+            </div>
+          </div>
+        </div>
+        <div class="g-casos" role="tablist" aria-label="Qué hace el asesor">
+          <button type="button" role="tab" class="g-caso {{tc0}}" aria-selected="{{ts0}}" onClick="{{pick0}}">Recomienda</button>
+          <button type="button" role="tab" class="g-caso {{tc1}}" aria-selected="{{ts1}}" onClick="{{pick1}}">Pedidos</button>
+          <button type="button" role="tab" class="g-caso {{tc2}}" aria-selected="{{ts2}}" onClick="{{pick2}}">Deriva</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="g-cap-sec" id="como-vende">
+      <div class="g-in g-centro g-rev">
+        <h2 class="g-h2 g-sih">Te presentamos <span class="g-sibig">Shopping Intelligence</span></h2>
+        <p class="g-baj">Convierte cada conversación con tus compradores en ventas y en un catálogo más completo. Son tres pasos y cada uno alimenta al siguiente.</p>
+      </div>
+      <div class="g-pild-w">
+        <div class="g-pild" aria-label="Capítulos">
+          <i class="g-pild-ind" id="g-pild-ind" aria-hidden="true"></i>
+          <button type="button" class="on" onClick="{{irCap0}}">Vende</button>
+          <button type="button" onClick="{{irCap1}}">Aprende</button>
+          <button type="button" onClick="{{irCap2}}">Mejora</button>
+        </div>
+      </div>
+
+      <article class="g-cap g-rev" id="cap-0">
+        <span class="g-cap-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="17" cy="20" r="1.4"></circle><path d="M3 4h2.5l2.2 11h10.1l2-8H6.6"></path></svg></span>
+        <h3>Atiende al lado del producto y lo lleva al carrito</h3>
+        <p>Responde con tus precios, tu stock y tus fichas. Si no sabe algo, lo dice y le pasa la consulta a tu equipo.</p>
+        <div class="g-mock" aria-hidden="true">
+          <div class="g-mk-b c">¿Este sirve para pelo ondulado?</div>
+          <div class="g-mk-b a">Sí: su función <b>anti-frizz</b> lo deja parejo.</div>
+          <div class="g-mk-prod"><span><img src="/img/p492.webp" alt=""></span><span><b>Cepillo secador alisador</b><em>$48.900</em></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Agregado</i></div>
+        </div>
+        <a class="g-fila" href="/producto/">Conocé el asesor<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </article>
+
+      <article class="g-cap g-rev" id="cap-1">
+        <span class="g-cap-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span>
+        <h3>Te muestra qué preguntan y qué no encuentran</h3>
+        <p>En tu panel ves cada consulta: sabés qué reponer, qué corregir y qué conviene empujar primero.</p>
+        <div class="g-mock" aria-hidden="true">
+          <div class="g-mk-t">Lo más preguntado esta semana<em>Ejemplo</em></div>
+          <div class="g-barra"><div><span>¿Viene en otros colores?</span><span>12</span></div><i><b style="--v:1;"></b></i></div>
+          <div class="g-barra"><div><span>¿Hacen envíos a Córdoba?</span><span>9</span></div><i><b style="--v:.75;"></b></i></div>
+          <div class="g-barra sin"><div><span>¿Trae difusor? · sin respuesta</span><span>7</span></div><i><b style="--v:.58;"></b></i></div>
+        </div>
+        <a class="g-fila" href="/shopping-intelligence/">Conocé Shopping Intelligence<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </article>
+
+      <article class="g-cap g-rev" id="cap-2">
+        <span class="g-cap-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg></span>
+        <h3>Completás lo que falta y responde mejor</h3>
+        <p>Cada pregunta sin respuesta marca un dato que le falta a tu ficha. Lo agregás una vez y el asesor ya lo usa.</p>
+        <div class="g-mock" aria-hidden="true">
+          <div class="g-ficha">
+            <small>Cepillo secador alisador · ¿Trae difusor?</small>
+            <div class="g-ficha-c">No trae difusor. Viene con boquilla concentradora y funda térmica.</div>
+            <div class="g-ficha-g"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>El asesor ya lo responde</span><b>Guardar</b></div>
+          </div>
+        </div>
+        <a class="g-fila" href="/shopping-intelligence/">Ver cómo se completa el catálogo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </article>
+    </section>
+
+    <section class="g-datos-sec" id="datos">
+      <div class="g-in g-centro g-rev">
+        <h2 class="g-h2">Las tiendas que ya venden con IA venden más</h2>
+        <p class="g-baj">Mismo tráfico, otro resultado.</p>
+      </div>
+      <div class="g-car" id="g-car" aria-label="Datos de mercado">
+        <article class="g-dato"><b>+25%</b><strong>más probabilidad de comprar</strong><p>Quienes usan un asistente de IA terminan comprando más. Medido sobre más de 3 millones de interacciones.</p><small>Fuente: Zoovu, 2026 Benchmark for AI in Ecommerce Conversion. <a href="https://www.retainful.com/blog/ai-ecommerce-conversion-benchmark" target="_blank" rel="noopener">Ver resumen</a></small></article>
+        <article class="g-dato"><b>+21,7%</b><strong>más conversión</strong><p>En un experimento con unos 44.600 compradores repartidos al azar.</p><small>Fuente: Columbia Business School, 2026. <a href="https://arxiv.org/abs/2510.12049" target="_blank" rel="noopener">Ver estudio</a></small></article>
+        <article class="g-dato"><b>+59%</b><strong>más crecimiento en las fiestas</strong><p>Las tiendas con agentes de IA crecieron 6,2&nbsp;% en las fiestas de 2025. Las que no tenían, 3,9&nbsp;%.</p><small>Fuente: Salesforce, compras de fin de año 2025. <a href="https://www.salesforce.com/news/stories/2025-holiday-shopping-data/" target="_blank" rel="noopener">Ver fuente</a></small></article>
+        <article class="g-dato"><b>−12,55%</b><strong>menos devoluciones</strong><p>Cuando el cliente decide mejor informado. Experimento aleatorizado de campo.</p><small>Fuente: Information Systems Research, 2025. <a href="https://pubsonline.informs.org/doi/full/10.1287/isre.2023.0103" target="_blank" rel="noopener">Ver estudio</a></small></article>
+      </div>
+      <div class="g-puntos" id="g-puntos" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <p class="g-datos-nota">Son datos de otras tiendas: muestran una tendencia, no una promesa. En la tuya lo medimos con un piloto de 60 días.</p>
+    </section>
+
+    <section class="g-riesgo" id="sin-riesgo">
+      <div class="g-in">
+        <div class="g-rev">
+          <h2 class="g-h2">Probarlo no te cuesta nada</h2>
+          <p class="g-baj">Lo ves con tus productos antes de decidir, y lo medimos antes de prometer.</p>
+        </div>
+        <div class="g-lista">
+          <div class="g-li g-rev"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M8 13l3 3 5-6"></path></svg></i><div><b>Demo gratis con tus productos</b><span>Lo ves funcionando con tu catálogo real antes de pagar nada.</span></div></div>
+          <div class="g-li g-rev"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5.5-5.5 3.5 3.5L20 8"></path><path d="M14.5 8H20v5.5"></path></svg></i><div><b>Piloto de 60 días</b><span>Comparamos tus ventas con y sin el asesor.</span></div></div>
+          <div class="g-li g-rev"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></i><div><b>No inventa</b><span>Responde con tu catálogo. Si no sabe, lo dice y deriva.</span></div></div>
+          <div class="g-li g-rev"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"></path><circle cx="8" cy="8" r="1.5"></circle></svg></i><div><b>Tu marca adelante</b><span>Lleva tu nombre, tus colores y tu tono.</span></div></div>
+          <div class="g-li g-rev"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"></path></svg></i><div><b>Sin trabajo técnico</b><span>Lo conectamos y lo probamos nosotros. Es una línea de código.</span></div></div>
+          <div class="g-li g-rev"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9 12h6"></path></svg></i><div><b>Sin permanencia</b><span>Es mes a mes. Lo das de baja cuando quieras.</span></div></div>
+        </div>
+        <div class="g-plat g-rev">
+          <h3>Funciona con tu plataforma</h3>
+          <div class="g-lgmq" aria-label="Plataformas compatibles"><div class="g-lgmq-t"><div class="g-lgmq-s"><div class="g-lg"><svg viewBox="0 8.4 24 7.2" fill="#7F54B3" role="img" aria-label="WooCommerce" style="height:22px;width:auto"><path d="M.754 9.58a.754.754 0 00-.754.758v2.525c0 .42.339.758.758.758h3.135l1.431.799-.326-.799h2.373a.757.757 0 00.758-.758v-2.525a.757.757 0 00-.758-.758H.754zm2.709.445h.03c.065.001.124.023.179.067a.26.26 0 01.103.19.29.29 0 01-.033.16c-.13.239-.236.64-.322 1.199-.083.541-.114.965-.094 1.267a.392.392 0 01-.039.219.213.213 0 01-.176.12c-.086.006-.177-.034-.263-.124-.31-.316-.555-.788-.735-1.416-.216.425-.375.744-.478.957-.196.376-.363.568-.502.578-.09.007-.166-.069-.233-.228-.17-.436-.352-1.277-.548-2.524a.297.297 0 01.054-.222c.047-.064.116-.095.21-.102.169-.013.265.065.288.238.103.695.217 1.284.336 1.766l.727-1.387c.066-.126.15-.192.25-.199.146-.01.237.083.273.28.083.441.188.817.315 1.136.086-.844.233-1.453.44-1.828a.255.255 0 01.218-.147zm1.293.36c.056 0 .116.006.18.02.232.05.411.177.53.386.107.18.161.395.161.654 0 .343-.087.654-.26.94-.2.332-.459.5-.781.5a.88.88 0 01-.18-.022.763.763 0 01-.531-.384 1.287 1.287 0 01-.158-.659c0-.342.085-.655.258-.937.202-.333.462-.498.78-.498zm2.084 0c.056 0 .116.006.18.02.236.05.411.177.53.386.107.18.16.395.16.654 0 .343-.086.654-.259.94-.2.332-.459.5-.781.5a.88.88 0 01-.18-.022.763.763 0 01-.531-.384 1.287 1.287 0 01-.16-.659c0-.342.087-.655.26-.937.202-.333.462-.498.78-.498zm4.437.047c-.305 0-.546.102-.718.304-.173.203-.256.49-.256.856 0 .395.086.697.256.906.17.21.418.316.744.316.315 0 .559-.107.728-.316.17-.21.256-.504.256-.883s-.087-.673-.26-.879c-.176-.202-.424-.304-.75-.304zm-1.466.002a1.13 1.13 0 00-.84.326c-.223.22-.332.499-.332.838 0 .362.108.658.328.88.22.223.505.336.861.336.103 0 .22-.016.346-.052v-.54c-.117.034-.216.051-.303.051a.545.545 0 01-.422-.177c-.106-.12-.16-.278-.16-.48 0-.19.053-.348.156-.468a.498.498 0 01.397-.181c.103 0 .212.015.332.049v-.537a1.394 1.394 0 00-.363-.045zm12.414 0a1.135 1.135 0 00-.84.326c-.223.22-.332.499-.332.838 0 .362.108.658.328.88.22.223.506.336.861.336.103 0 .22-.016.346-.052v-.54c-.116.034-.216.051-.303.051a.545.545 0 01-.422-.177c-.106-.12-.16-.278-.16-.48 0-.19.053-.348.156-.468a.498.498 0 01.397-.181c.103 0 .212.015.332.049v-.537a1.394 1.394 0 00-.363-.045zm-9.598.06l-.29 2.264h.579l.156-1.559.395 1.559h.412l.379-1.555.164 1.555h.603l-.304-2.264h-.791l-.12.508c-.03.13-.06.264-.087.4l-.067.352a29.97 29.97 0 00-.258-1.26h-.771zm2.768 0l-.29 2.264h.579l.156-1.559.396 1.559h.412l.375-1.555.165 1.555h.603l-.305-2.264h-.789l-.119.508c-.03.13-.06.264-.086.4l-.066.352c-.063-.352-.15-.771-.26-1.26h-.771zm3.988 0v2.264h.611v-1.031h.012l.494 1.03h.645l-.489-1.019a.61.61 0 00.37-.552.598.598 0 00-.25-.506c-.167-.123-.394-.186-.68-.186h-.713zm3.377 0v2.264H24v-.483h-.63v-.414h.54v-.468h-.54v-.416h.626v-.483H22.76zm-4.793.004v2.264h1.24v-.483h-.627v-.416h.541v-.468h-.54v-.415h.622v-.482h-1.236zm2.025.432c.146.003.25.025.313.072.063.046.091.12.091.227 0 .156-.135.236-.404.24v-.54zm-15.22.011c-.104 0-.205.069-.301.211a1.078 1.078 0 00-.2.639c0 .096.02.2.06.303.049.13.117.198.196.215.083.016.173-.02.27-.106.123-.11.205-.273.252-.492.016-.077.023-.16.023-.246 0-.097-.02-.2-.06-.303-.05-.13-.116-.198-.196-.215a.246.246 0 00-.045-.006zm2.083 0c-.103 0-.204.069-.3.211a1.078 1.078 0 00-.2.639c0 .096.02.2.06.303.049.13.117.198.196.215.083.016.173-.02.27-.106.123-.11.205-.273.252-.492.013-.077.023-.16.023-.246 0-.097-.02-.2-.06-.303-.05-.13-.116-.198-.196-.215a.246.246 0 00-.045-.006zm4.428.006c.233 0 .354.218.354.66-.004.273-.038.46-.098.553a.293.293 0 01-.262.139.266.266 0 01-.242-.139c-.056-.093-.084-.28-.084-.562 0-.436.11-.65.332-.65Z"></path></svg></div><div class="g-lg"><svg style="height:26px;width:auto" role="img" aria-label="Tiendanube" viewBox="0 0 160 40" fill="#1A3B6E" xmlns="http://www.w3.org/2000/svg"><path d="M51.4723 19.5098V7.49283H54.3653V19.5098H51.4723ZM67.3608 10.8394C67.0958 10.1395 66.7119 9.51774 66.2124 8.97244C65.7113 8.42714 65.1048 8.00076 64.3897 7.69158C63.6745 7.38241 62.8472 7.22782 61.9044 7.22782C60.7849 7.22782 59.7725 7.49962 58.867 8.04492C57.9616 8.59022 57.2464 9.32918 56.7249 10.2652C56.2017 11.2012 55.9401 12.2714 55.9401 13.4792C55.9401 14.6871 56.1983 15.7029 56.713 16.6593C57.2277 17.6174 57.9497 18.375 58.8772 18.9339C59.8047 19.4945 60.8868 19.7731 62.1235 19.7731C62.9474 19.7731 63.7034 19.6474 64.388 19.3977C65.0726 19.148 65.6654 18.8014 66.1666 18.3598C66.6677 17.9181 67.0346 17.4102 67.2708 16.836L64.9299 15.6876C64.6649 16.1599 64.2996 16.5353 63.8359 16.8139C63.3721 17.0942 62.8081 17.2335 62.1456 17.2335C61.4831 17.2335 60.897 17.0789 60.3891 16.7697C59.8812 16.4606 59.4973 16.0223 59.2407 15.4549C59.0828 15.1083 58.9842 14.7278 58.9452 14.3167H67.6003C67.6598 14.1553 67.6988 13.9634 67.7209 13.7425C67.743 13.5217 67.7549 13.3077 67.7549 13.1021C67.7549 12.2918 67.6224 11.5376 67.3574 10.8377L67.3608 10.8394ZM60.2923 10.0664C60.7628 9.76406 61.3013 9.61287 61.9044 9.61287C62.5075 9.61287 63.0782 9.76746 63.5284 10.0766C63.9769 10.3858 64.3013 10.8054 64.5001 11.3354C64.5901 11.5766 64.6445 11.8348 64.6666 12.1083H59.008C59.0573 11.8518 59.1269 11.6123 59.2204 11.3898C59.4633 10.8088 59.82 10.3671 60.2923 10.0647V10.0664ZM79.3744 9.40393C78.9922 8.71933 78.4571 8.18592 77.7725 7.802C77.0879 7.41978 76.303 7.22782 75.4197 7.22782C74.5363 7.22782 73.8178 7.41639 73.1773 7.79181C72.683 8.0823 72.2974 8.47641 72.0171 8.97244V7.49453H69.3008V19.5115H72.1937V12.4651C72.1937 11.9351 72.2974 11.4781 72.5029 11.0959C72.7085 10.7137 72.9956 10.4147 73.3642 10.2006C73.7328 9.9866 74.1524 9.87958 74.623 9.87958C75.0935 9.87958 75.5318 9.9866 75.8936 10.2006C76.2538 10.4147 76.5375 10.712 76.7447 11.0959C76.9503 11.4798 77.0539 11.9351 77.0539 12.4651V19.5115H79.9469V11.7805C79.9469 10.8818 79.7549 10.0902 79.3727 9.40563L79.3744 9.40393ZM91.1824 2.98434V8.70914C90.8359 8.33031 90.4214 8.01605 89.9338 7.76973C89.2187 7.40959 88.4067 7.22782 87.4927 7.22782C86.358 7.22782 85.3319 7.50812 84.4112 8.06701C83.4905 8.6276 82.7651 9.37845 82.2351 10.3196C81.7051 11.2624 81.4401 12.3224 81.4401 13.4996C81.4401 14.6769 81.7051 15.7233 82.2351 16.6797C82.7651 17.6378 83.4871 18.392 84.3993 18.9441C85.3115 19.4962 86.3512 19.7731 87.5131 19.7731C88.3812 19.7731 89.1847 19.5999 89.9202 19.2533C90.4876 18.9866 90.9582 18.6282 91.3336 18.1814V19.5064H94.072V2.98434H91.179H91.1824ZM90.7526 15.3784C90.4655 15.9237 90.0714 16.3501 89.5703 16.6593C89.0692 16.9685 88.4882 17.1231 87.8257 17.1231C87.1632 17.1231 86.5958 16.9685 86.0811 16.6593C85.5646 16.3501 85.1637 15.9237 84.8766 15.3784C84.5896 14.8331 84.4452 14.208 84.4452 13.5013C84.4452 12.7946 84.5896 12.1729 84.8766 11.6344C85.1637 11.0976 85.5646 10.6695 86.0811 10.3535C86.5958 10.0376 87.1785 9.87788 87.8257 9.87788C88.4729 9.87788 89.0692 10.0325 89.5703 10.3416C90.0714 10.6508 90.4655 11.0823 90.7526 11.6344C91.0397 12.1865 91.1841 12.8082 91.1841 13.5013C91.1841 14.1944 91.0397 14.8348 90.7526 15.3784ZM105.737 9.27142C105.318 8.63099 104.732 8.12986 103.981 7.76973C103.23 7.40959 102.36 7.22782 101.375 7.22782C100.565 7.22782 99.8138 7.36033 99.1224 7.62533C98.4293 7.89034 97.8296 8.25557 97.3217 8.71933C96.8138 9.18309 96.4418 9.73179 96.2056 10.3654L98.5686 11.5138C98.7894 10.9685 99.1394 10.5302 99.6184 10.1989C100.097 9.86769 100.646 9.70121 101.265 9.70121C101.927 9.70121 102.46 9.87448 102.866 10.221C103.271 10.5676 103.475 10.9974 103.475 11.5138V11.9028L99.897 12.4855C98.9542 12.6333 98.1745 12.883 97.5562 13.2363C96.9378 13.5897 96.4808 14.0279 96.1869 14.5512C95.8914 15.0744 95.7453 15.6672 95.7453 16.3297C95.7453 16.9923 95.9151 17.6293 96.2532 18.1525C96.5913 18.6757 97.0703 19.0766 97.6886 19.3569C98.307 19.6372 99.0358 19.7765 99.8749 19.7765C100.537 19.7765 101.141 19.6848 101.686 19.4996C102.231 19.3162 102.717 19.0512 103.143 18.7046C103.317 18.5653 103.476 18.4073 103.629 18.2408V19.5115H106.368V11.5155C106.368 10.661 106.157 9.91355 105.737 9.27312V9.27142ZM103.086 16.1072C102.827 16.5642 102.467 16.9209 102.003 17.1791C101.54 17.4373 101.006 17.5664 100.402 17.5664C99.9293 17.5664 99.5369 17.4458 99.2192 17.2012C98.9016 16.9583 98.7436 16.6304 98.7436 16.2176C98.7436 15.8048 98.8829 15.4447 99.1632 15.1797C99.4435 14.9147 99.8699 14.7312 100.444 14.6276L103.47 14.1129V14.6055C103.47 15.1508 103.34 15.6519 103.082 16.1072H103.086ZM118.716 9.40393C118.334 8.71933 117.798 8.18592 117.114 7.802C116.429 7.41978 115.644 7.22782 114.761 7.22782C113.878 7.22782 113.159 7.41639 112.519 7.79181C112.024 8.0823 111.639 8.47641 111.359 8.97244V7.49453H108.642V19.5115H111.535V12.4651C111.535 11.9351 111.639 11.4781 111.844 11.0959C112.05 10.7137 112.337 10.4147 112.706 10.2006C113.074 9.9866 113.494 9.87958 113.964 9.87958C114.435 9.87958 114.873 9.9866 115.235 10.2006C115.595 10.4147 115.879 10.712 116.086 11.0959C116.292 11.4798 116.395 11.9351 116.395 12.4651V19.5115H119.288V11.7805C119.288 10.8818 119.096 10.0902 118.714 9.40563L118.716 9.40393ZM126.661 19.7748C125.614 19.7748 124.69 19.5642 123.889 19.1446C123.085 18.725 122.463 18.1389 122.022 17.3881C121.58 16.6372 121.359 15.7675 121.359 14.7822V7.49283H124.252V14.6938C124.252 15.1797 124.356 15.6078 124.561 15.9747C124.767 16.3433 125.054 16.627 125.423 16.8258C125.791 17.0245 126.211 17.1248 126.681 17.1248C127.152 17.1248 127.59 17.0262 127.952 16.8258C128.312 16.627 128.596 16.3433 128.803 15.9747C129.009 15.6061 129.112 15.1797 129.112 14.6938V7.49283H132.005V14.7822C132.005 15.7692 131.781 16.6372 131.331 17.3881C130.881 18.1389 130.259 18.725 129.464 19.1446C128.669 19.5642 127.733 19.7748 126.659 19.7748H126.661ZM146.11 10.3196C145.571 9.37675 144.848 8.6259 143.934 8.06701C143.02 7.50812 141.997 7.22782 140.864 7.22782C139.937 7.22782 139.12 7.40789 138.413 7.76973C137.932 8.01605 137.521 8.32862 137.176 8.70744V2.98434H134.283V19.5098H137V18.1474C137.387 18.6112 137.869 18.9815 138.447 19.255C139.176 19.6015 139.974 19.7748 140.844 19.7748C142.007 19.7748 143.045 19.4979 143.958 18.9458C144.87 18.3937 145.592 17.6395 146.122 16.6814C146.652 15.725 146.917 14.6633 146.917 13.5013C146.917 12.3394 146.648 11.2624 146.11 10.3213V10.3196ZM143.482 15.3784C143.195 15.9237 142.794 16.3501 142.278 16.6593C141.761 16.9685 141.173 17.1231 140.511 17.1231C139.848 17.1231 139.306 16.9685 138.799 16.6593C138.291 16.3501 137.893 15.9237 137.606 15.3784C137.319 14.8331 137.174 14.208 137.174 13.5013C137.174 12.7946 137.319 12.1865 137.606 11.6344C137.893 11.0823 138.291 10.6508 138.799 10.3416C139.306 10.0325 139.877 9.87788 140.511 9.87788C141.144 9.87788 141.763 10.0359 142.278 10.3535C142.792 10.6712 143.195 11.0976 143.482 11.6344C143.769 12.1729 143.913 12.7946 143.913 13.5013C143.913 14.208 143.769 14.8348 143.482 15.3784ZM159.291 10.8394C159.026 10.1395 158.642 9.51774 158.142 8.97244C157.641 8.42714 157.035 8.00076 156.319 7.69158C155.604 7.38241 154.777 7.22782 153.834 7.22782C152.715 7.22782 151.702 7.49962 150.797 8.04492C149.891 8.59022 149.176 9.32918 148.655 10.2652C148.131 11.2012 147.87 12.2714 147.87 13.4792C147.87 14.6871 148.128 15.7029 148.643 16.6593C149.158 17.6174 149.879 18.375 150.807 18.9339C151.735 19.4945 152.817 19.7731 154.053 19.7731C154.877 19.7731 155.633 19.6474 156.318 19.3977C157.002 19.148 157.595 18.8014 158.096 18.3598C158.597 17.9181 158.964 17.4102 159.201 16.836L156.86 15.6876C156.595 16.1599 156.229 16.5353 155.766 16.8139C155.302 17.0942 154.738 17.2335 154.075 17.2335C153.413 17.2335 152.827 17.0789 152.319 16.7697C151.811 16.4606 151.427 16.0223 151.171 15.4549C151.013 15.1083 150.914 14.7278 150.875 14.3167H159.53C159.59 14.1553 159.629 13.9634 159.651 13.7425C159.673 13.5217 159.685 13.3077 159.685 13.1021C159.685 12.2918 159.552 11.5376 159.287 10.8377L159.291 10.8394ZM152.392 10.0664C152.862 9.76406 153.401 9.61287 154.004 9.61287C154.607 9.61287 155.178 9.76746 155.628 10.0766C156.077 10.3858 156.401 10.8054 156.6 11.3354C156.69 11.5766 156.746 11.8348 156.766 12.1083H151.108C151.157 11.8518 151.227 11.6123 151.32 11.3898C151.563 10.8088 151.92 10.3671 152.392 10.0647V10.0664ZM48.0035 7.50302V4.11061H45.1241V7.50302H43.1094V10.0766H45.1241V19.5081H48.0035V10.0766H50.0182V7.50302H48.0035ZM52.9316 2.41016C51.9922 2.41016 51.2311 3.1712 51.2311 4.11061C51.2311 5.05002 51.9922 5.81106 52.9316 5.81106C53.871 5.81106 54.632 5.05002 54.632 4.11061C54.632 3.1712 53.871 2.41016 52.9316 2.41016Z"></path><path d="M24.0068 0H23.9915C23.9915 0 23.983 0 23.9779 0C20.4547 0.00509626 17.098 1.38958 14.5923 3.82559C13.3097 3.28199 11.9287 3 10.5017 3C4.71065 3 0 7.71065 0 13.5C0 19.2894 4.71065 24 10.5 24C11.9049 24 13.2945 23.7129 14.5804 23.1727C17.013 25.5391 20.3307 27 23.9847 27C31.4287 27 37.4847 20.9439 37.4847 13.5C37.4847 6.05606 31.4405 0.0118913 24.0068 0ZM23.9847 24C18.1954 24 13.4847 19.2894 13.4847 13.5H10.4847C10.4847 16.1484 11.2542 18.6183 12.5759 20.7044C11.9032 20.8981 11.205 21 10.5 21C6.36523 21 3 17.6348 3 13.5C3 9.36523 6.36523 6 10.5 6C12.1376 6 13.6937 6.51812 14.9983 7.4983C16.906 8.93035 18 11.1183 18 13.5H21C21 10.359 19.6393 7.45923 17.2491 5.4581C19.1263 3.88335 21.5062 3.0017 23.9915 3C29.7775 3.0034 34.483 7.71234 34.483 13.5C34.483 19.2877 29.7724 24 23.983 24H23.9847Z"></path></svg></div><div class="g-lg"><svg viewBox="0 0 24 24" fill="#7AB55C" style="width:24px;height:24px" aria-hidden="true"><path d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z"></path></svg><span class="g-pl-n">Shopify</span></div><div class="g-lg"><svg viewBox="0 0 24 24" fill="#F71963" style="width:24px;height:24px" aria-hidden="true"><path d="M22.2027 1.7925H4.2812c-1.3897 0-2.2795 1.4698-1.6293 2.6917l1.7927 3.3773H1.1947a1.2 1.2 0 0 0-.5873.1537 1.1924 1.1924 0 0 0-.4356.421 1.1847 1.1847 0 0 0-.0342 1.1683l5.766 10.858c.1017.191.2537.3507.4399.4622a1.1996 1.1996 0 0 0 1.2326 0 1.1913 1.1913 0 0 0 .4398-.4623l1.566-2.933 1.9647 3.7006c.6914 1.3016 2.5645 1.304 3.2584.0038L23.7878 4.416c.635-1.1895-.2314-2.6235-1.5851-2.6235ZM14.1524 8.978l-3.8733 7.2533a.7932.7932 0 0 1-.2927.3074.7986.7986 0 0 1-.82 0 .7933.7933 0 0 1-.2927-.3074L5.0378 9.0086a.7883.7883 0 0 1 .0208-.7776.7933.7933 0 0 1 .2891-.281.7985.7985 0 0 1 .3906-.1033h7.7307a.7769.7769 0 0 1 .381.0998.7717.7717 0 0 1 .2823.2736.7672.7672 0 0 1 .02.758z"></path></svg><span class="g-pl-n">VTEX</span></div><div class="g-lg"><svg viewBox="0 0 24 24" fill="#DF0067" style="width:24px;height:24px" aria-hidden="true"><path d="M11.558 1.034C5.174 1.034 0 6.21 0 12.592c0 1.258.201 2.47.574 3.597l.002-.007a12.415 12.415 0 01.53-1.787l.011-.03c.085-.222.179-.442.277-.66l.084-.181c.08-.171.165-.34.253-.507.036-.068.07-.136.108-.203.02-.038.044-.073.064-.11.094-.166.19-.332.29-.493l.075-.114c.125-.195.256-.386.393-.573l.035-.05c.144-.193.295-.38.451-.563l.1-.118c.155-.177.315-.35.481-.517l.099-.097a10.321 10.321 0 01.546-.503c.74-2.48 3.005-4.285 5.686-4.285 1.079 0 2.152.31 3.071.873a6.017 6.017 0 012.211 2.407l.007.015.04.074v.003l.004.002a9.925 9.925 0 011.567 1.198c.04.037.081.071.12.109.002 0 .006.005.007.006l-.002-.006-.001-.004v-.003l.042-.084c.377-2.384 1.43-4.102 2.67-4.102.934 0 1.762.975 2.276 2.476l.005.016.001.002c.145.158.287.331.424.521l.007.01.021.067-.02-.078c-1.542-4.569-5.863-7.857-10.952-7.857zM9.927 5.477C7.586 5.52 5.34 7.132 4.574 9.365l-.012.034a10.14 10.14 0 011.315-.895c2.806-1.656 6.479-1.646 9.278.016-.895-1.653-2.631-2.819-4.5-3.004a5.14 5.14 0 00-.728-.039zm9.834.5a1.36 1.36 0 00-.39.067c-1.265.562-1.719 2.073-2.031 3.303l-.016.072c.365-.62.808-1.215 1.396-1.642.835-.687 2.105-.655 2.916.053.308.326.141.008.031-.22-.342-.75-1.025-1.653-1.906-1.634zM21.67 7.98zm-9.32.335l-1.07 3.27-.002.005-.006.002-4.498 1.112h-.009l4.456 1.087c.105.11.227.205.36.28h.002c.042.024.085.045.129.065l.01.005c.041.018.083.033.126.047l.021.008c.04.013.08.023.12.032l.033.008a1.677 1.677 0 00.318.033 1.546 1.546 0 001.43-.948c.08-.186.123-.39.123-.604v-.011l-.001-.012c-.001-.054-.004-.107-.01-.16l-.001-.002a1.506 1.506 0 00-.026-.153l-.001-.004a1.511 1.511 0 00-.096-.288v-.003a1.521 1.521 0 00-.348-.49v-.003zm3.148.626c.048 1.008.036 2.046-.1 3.057-.17 2.018-1.19 3.798-1.972 5.616l-.03.08-.035.086c1.51-1.522 3.17-3.04 3.969-5.082.383-.636.118-1.342-.115-1.976-.17-.877-1.069-1.278-1.717-1.781zm6.172.572l-.588 2.688a1.764 1.764 0 00-.047.2c-.002.02-.007.04-.01.06a1.76 1.76 0 00-.016.222l-.002.031h.003c0 .628.297 1.136.663 1.137a.41.41 0 00.182-.045l.027-.015a.537.537 0 00.07-.047c.013-.01.024-.022.036-.033a.752.752 0 00.137-.168l.03-.054a1.23 1.23 0 00.052-.108l.017-.04c.02-.053.038-.108.053-.166l.002-.002.001-.003.404-.451-.407-.456v.001l-.02-.063zm-4.381.856c.69 1.716.85 3.707.091 5.43-.49 1.368-1.587 2.463-1.874 3.905.73.115 1.468.176 2.21.186 2.166.029 4.332-.42 6.284-1.365-2.04-2.869-4.121-5.755-6.711-8.156zm-4.948.977a.583.583 0 110 1.166.583.583 0 010-1.166zm9.352.37c.138 0 .249.19.249.426s-.111.426-.249.426c-.137 0-.248-.19-.248-.426 0-.235.11-.426.248-.426zm-4.044.184c-.016.112-.033.209-.05.29l-.006.023c-.01.05-.022.094-.033.128-.48 1.417-1.275 2.52-2.36 3.697-.147.16-.301.32-.459.484a58.883 58.883 0 01-1.196 1.205c-.112.11-.259.261-.425.436-.103.287-.22.61-.318.95-.044-.016-.086-.031-.131-.049-2.108-.815-3.519-1.904-3.519-1.904s1.086 1.414 2.915 2.74c.177.129.351.24.522.339-.075 1.194.452 2.34 2.83 2.682a4.81 4.81 0 001.228.008l-.01-.029a.062.062 0 00-.004-.01s-.167-.133-.379-.377a3.842 3.842 0 01-.584-.897 3.382 3.382 0 01-.266-.862 3.176 3.176 0 01-.006-.972c.017-.12.04-.241.072-.366.093-.374.255-.772.507-1.192l.002-.003.241-.404c1.103-1.86 1.797-3.275 1.506-5.441a8.943 8.943 0 00-.078-.476zm4.668.576zm.013.203l.003.036v.01c0 .013-.003.025-.003.038 0-.014.003-.028.003-.043 0-.014-.002-.026-.003-.04zm-.012.275v.001l-.002.01-.002.014.004-.025zm1.353 5.928c-2.553 1.138-5.44 1.44-8.192 1.007-.14 1.108.384 2.218 1.214 2.93l.012.01c2.703-.433 4.975-2.168 6.966-3.946z"></path></svg><span class="g-pl-n">PrestaShop</span></div><div class="g-lg"><svg viewBox="0 0 24 24" fill="#EE672F" style="width:24px;height:24px" aria-hidden="true"><path d="M12 24l-4.455-2.572v-12l2.97-1.715v12.001l1.485.902 1.485-.902V7.713l2.971 1.715v12L12 24zM22.391 6v12l-2.969 1.714V7.713L12 3.43 4.574 7.713v12.001L1.609 18V6L12 0l10.391 6z"></path></svg><span class="g-pl-n">Magento</span></div></div><div class="g-lgmq-s" aria-hidden="true"><div class="g-lg"><svg viewBox="0 8.4 24 7.2" fill="#7F54B3" role="img" aria-label="WooCommerce" style="height:22px;width:auto"><path d="M.754 9.58a.754.754 0 00-.754.758v2.525c0 .42.339.758.758.758h3.135l1.431.799-.326-.799h2.373a.757.757 0 00.758-.758v-2.525a.757.757 0 00-.758-.758H.754zm2.709.445h.03c.065.001.124.023.179.067a.26.26 0 01.103.19.29.29 0 01-.033.16c-.13.239-.236.64-.322 1.199-.083.541-.114.965-.094 1.267a.392.392 0 01-.039.219.213.213 0 01-.176.12c-.086.006-.177-.034-.263-.124-.31-.316-.555-.788-.735-1.416-.216.425-.375.744-.478.957-.196.376-.363.568-.502.578-.09.007-.166-.069-.233-.228-.17-.436-.352-1.277-.548-2.524a.297.297 0 01.054-.222c.047-.064.116-.095.21-.102.169-.013.265.065.288.238.103.695.217 1.284.336 1.766l.727-1.387c.066-.126.15-.192.25-.199.146-.01.237.083.273.28.083.441.188.817.315 1.136.086-.844.233-1.453.44-1.828a.255.255 0 01.218-.147zm1.293.36c.056 0 .116.006.18.02.232.05.411.177.53.386.107.18.161.395.161.654 0 .343-.087.654-.26.94-.2.332-.459.5-.781.5a.88.88 0 01-.18-.022.763.763 0 01-.531-.384 1.287 1.287 0 01-.158-.659c0-.342.085-.655.258-.937.202-.333.462-.498.78-.498zm2.084 0c.056 0 .116.006.18.02.236.05.411.177.53.386.107.18.16.395.16.654 0 .343-.086.654-.259.94-.2.332-.459.5-.781.5a.88.88 0 01-.18-.022.763.763 0 01-.531-.384 1.287 1.287 0 01-.16-.659c0-.342.087-.655.26-.937.202-.333.462-.498.78-.498zm4.437.047c-.305 0-.546.102-.718.304-.173.203-.256.49-.256.856 0 .395.086.697.256.906.17.21.418.316.744.316.315 0 .559-.107.728-.316.17-.21.256-.504.256-.883s-.087-.673-.26-.879c-.176-.202-.424-.304-.75-.304zm-1.466.002a1.13 1.13 0 00-.84.326c-.223.22-.332.499-.332.838 0 .362.108.658.328.88.22.223.505.336.861.336.103 0 .22-.016.346-.052v-.54c-.117.034-.216.051-.303.051a.545.545 0 01-.422-.177c-.106-.12-.16-.278-.16-.48 0-.19.053-.348.156-.468a.498.498 0 01.397-.181c.103 0 .212.015.332.049v-.537a1.394 1.394 0 00-.363-.045zm12.414 0a1.135 1.135 0 00-.84.326c-.223.22-.332.499-.332.838 0 .362.108.658.328.88.22.223.506.336.861.336.103 0 .22-.016.346-.052v-.54c-.116.034-.216.051-.303.051a.545.545 0 01-.422-.177c-.106-.12-.16-.278-.16-.48 0-.19.053-.348.156-.468a.498.498 0 01.397-.181c.103 0 .212.015.332.049v-.537a1.394 1.394 0 00-.363-.045zm-9.598.06l-.29 2.264h.579l.156-1.559.395 1.559h.412l.379-1.555.164 1.555h.603l-.304-2.264h-.791l-.12.508c-.03.13-.06.264-.087.4l-.067.352a29.97 29.97 0 00-.258-1.26h-.771zm2.768 0l-.29 2.264h.579l.156-1.559.396 1.559h.412l.375-1.555.165 1.555h.603l-.305-2.264h-.789l-.119.508c-.03.13-.06.264-.086.4l-.066.352c-.063-.352-.15-.771-.26-1.26h-.771zm3.988 0v2.264h.611v-1.031h.012l.494 1.03h.645l-.489-1.019a.61.61 0 00.37-.552.598.598 0 00-.25-.506c-.167-.123-.394-.186-.68-.186h-.713zm3.377 0v2.264H24v-.483h-.63v-.414h.54v-.468h-.54v-.416h.626v-.483H22.76zm-4.793.004v2.264h1.24v-.483h-.627v-.416h.541v-.468h-.54v-.415h.622v-.482h-1.236zm2.025.432c.146.003.25.025.313.072.063.046.091.12.091.227 0 .156-.135.236-.404.24v-.54zm-15.22.011c-.104 0-.205.069-.301.211a1.078 1.078 0 00-.2.639c0 .096.02.2.06.303.049.13.117.198.196.215.083.016.173-.02.27-.106.123-.11.205-.273.252-.492.016-.077.023-.16.023-.246 0-.097-.02-.2-.06-.303-.05-.13-.116-.198-.196-.215a.246.246 0 00-.045-.006zm2.083 0c-.103 0-.204.069-.3.211a1.078 1.078 0 00-.2.639c0 .096.02.2.06.303.049.13.117.198.196.215.083.016.173-.02.27-.106.123-.11.205-.273.252-.492.013-.077.023-.16.023-.246 0-.097-.02-.2-.06-.303-.05-.13-.116-.198-.196-.215a.246.246 0 00-.045-.006zm4.428.006c.233 0 .354.218.354.66-.004.273-.038.46-.098.553a.293.293 0 01-.262.139.266.266 0 01-.242-.139c-.056-.093-.084-.28-.084-.562 0-.436.11-.65.332-.65Z"></path></svg></div><div class="g-lg"><svg style="height:26px;width:auto" role="img" aria-label="Tiendanube" viewBox="0 0 160 40" fill="#1A3B6E" xmlns="http://www.w3.org/2000/svg"><path d="M51.4723 19.5098V7.49283H54.3653V19.5098H51.4723ZM67.3608 10.8394C67.0958 10.1395 66.7119 9.51774 66.2124 8.97244C65.7113 8.42714 65.1048 8.00076 64.3897 7.69158C63.6745 7.38241 62.8472 7.22782 61.9044 7.22782C60.7849 7.22782 59.7725 7.49962 58.867 8.04492C57.9616 8.59022 57.2464 9.32918 56.7249 10.2652C56.2017 11.2012 55.9401 12.2714 55.9401 13.4792C55.9401 14.6871 56.1983 15.7029 56.713 16.6593C57.2277 17.6174 57.9497 18.375 58.8772 18.9339C59.8047 19.4945 60.8868 19.7731 62.1235 19.7731C62.9474 19.7731 63.7034 19.6474 64.388 19.3977C65.0726 19.148 65.6654 18.8014 66.1666 18.3598C66.6677 17.9181 67.0346 17.4102 67.2708 16.836L64.9299 15.6876C64.6649 16.1599 64.2996 16.5353 63.8359 16.8139C63.3721 17.0942 62.8081 17.2335 62.1456 17.2335C61.4831 17.2335 60.897 17.0789 60.3891 16.7697C59.8812 16.4606 59.4973 16.0223 59.2407 15.4549C59.0828 15.1083 58.9842 14.7278 58.9452 14.3167H67.6003C67.6598 14.1553 67.6988 13.9634 67.7209 13.7425C67.743 13.5217 67.7549 13.3077 67.7549 13.1021C67.7549 12.2918 67.6224 11.5376 67.3574 10.8377L67.3608 10.8394ZM60.2923 10.0664C60.7628 9.76406 61.3013 9.61287 61.9044 9.61287C62.5075 9.61287 63.0782 9.76746 63.5284 10.0766C63.9769 10.3858 64.3013 10.8054 64.5001 11.3354C64.5901 11.5766 64.6445 11.8348 64.6666 12.1083H59.008C59.0573 11.8518 59.1269 11.6123 59.2204 11.3898C59.4633 10.8088 59.82 10.3671 60.2923 10.0647V10.0664ZM79.3744 9.40393C78.9922 8.71933 78.4571 8.18592 77.7725 7.802C77.0879 7.41978 76.303 7.22782 75.4197 7.22782C74.5363 7.22782 73.8178 7.41639 73.1773 7.79181C72.683 8.0823 72.2974 8.47641 72.0171 8.97244V7.49453H69.3008V19.5115H72.1937V12.4651C72.1937 11.9351 72.2974 11.4781 72.5029 11.0959C72.7085 10.7137 72.9956 10.4147 73.3642 10.2006C73.7328 9.9866 74.1524 9.87958 74.623 9.87958C75.0935 9.87958 75.5318 9.9866 75.8936 10.2006C76.2538 10.4147 76.5375 10.712 76.7447 11.0959C76.9503 11.4798 77.0539 11.9351 77.0539 12.4651V19.5115H79.9469V11.7805C79.9469 10.8818 79.7549 10.0902 79.3727 9.40563L79.3744 9.40393ZM91.1824 2.98434V8.70914C90.8359 8.33031 90.4214 8.01605 89.9338 7.76973C89.2187 7.40959 88.4067 7.22782 87.4927 7.22782C86.358 7.22782 85.3319 7.50812 84.4112 8.06701C83.4905 8.6276 82.7651 9.37845 82.2351 10.3196C81.7051 11.2624 81.4401 12.3224 81.4401 13.4996C81.4401 14.6769 81.7051 15.7233 82.2351 16.6797C82.7651 17.6378 83.4871 18.392 84.3993 18.9441C85.3115 19.4962 86.3512 19.7731 87.5131 19.7731C88.3812 19.7731 89.1847 19.5999 89.9202 19.2533C90.4876 18.9866 90.9582 18.6282 91.3336 18.1814V19.5064H94.072V2.98434H91.179H91.1824ZM90.7526 15.3784C90.4655 15.9237 90.0714 16.3501 89.5703 16.6593C89.0692 16.9685 88.4882 17.1231 87.8257 17.1231C87.1632 17.1231 86.5958 16.9685 86.0811 16.6593C85.5646 16.3501 85.1637 15.9237 84.8766 15.3784C84.5896 14.8331 84.4452 14.208 84.4452 13.5013C84.4452 12.7946 84.5896 12.1729 84.8766 11.6344C85.1637 11.0976 85.5646 10.6695 86.0811 10.3535C86.5958 10.0376 87.1785 9.87788 87.8257 9.87788C88.4729 9.87788 89.0692 10.0325 89.5703 10.3416C90.0714 10.6508 90.4655 11.0823 90.7526 11.6344C91.0397 12.1865 91.1841 12.8082 91.1841 13.5013C91.1841 14.1944 91.0397 14.8348 90.7526 15.3784ZM105.737 9.27142C105.318 8.63099 104.732 8.12986 103.981 7.76973C103.23 7.40959 102.36 7.22782 101.375 7.22782C100.565 7.22782 99.8138 7.36033 99.1224 7.62533C98.4293 7.89034 97.8296 8.25557 97.3217 8.71933C96.8138 9.18309 96.4418 9.73179 96.2056 10.3654L98.5686 11.5138C98.7894 10.9685 99.1394 10.5302 99.6184 10.1989C100.097 9.86769 100.646 9.70121 101.265 9.70121C101.927 9.70121 102.46 9.87448 102.866 10.221C103.271 10.5676 103.475 10.9974 103.475 11.5138V11.9028L99.897 12.4855C98.9542 12.6333 98.1745 12.883 97.5562 13.2363C96.9378 13.5897 96.4808 14.0279 96.1869 14.5512C95.8914 15.0744 95.7453 15.6672 95.7453 16.3297C95.7453 16.9923 95.9151 17.6293 96.2532 18.1525C96.5913 18.6757 97.0703 19.0766 97.6886 19.3569C98.307 19.6372 99.0358 19.7765 99.8749 19.7765C100.537 19.7765 101.141 19.6848 101.686 19.4996C102.231 19.3162 102.717 19.0512 103.143 18.7046C103.317 18.5653 103.476 18.4073 103.629 18.2408V19.5115H106.368V11.5155C106.368 10.661 106.157 9.91355 105.737 9.27312V9.27142ZM103.086 16.1072C102.827 16.5642 102.467 16.9209 102.003 17.1791C101.54 17.4373 101.006 17.5664 100.402 17.5664C99.9293 17.5664 99.5369 17.4458 99.2192 17.2012C98.9016 16.9583 98.7436 16.6304 98.7436 16.2176C98.7436 15.8048 98.8829 15.4447 99.1632 15.1797C99.4435 14.9147 99.8699 14.7312 100.444 14.6276L103.47 14.1129V14.6055C103.47 15.1508 103.34 15.6519 103.082 16.1072H103.086ZM118.716 9.40393C118.334 8.71933 117.798 8.18592 117.114 7.802C116.429 7.41978 115.644 7.22782 114.761 7.22782C113.878 7.22782 113.159 7.41639 112.519 7.79181C112.024 8.0823 111.639 8.47641 111.359 8.97244V7.49453H108.642V19.5115H111.535V12.4651C111.535 11.9351 111.639 11.4781 111.844 11.0959C112.05 10.7137 112.337 10.4147 112.706 10.2006C113.074 9.9866 113.494 9.87958 113.964 9.87958C114.435 9.87958 114.873 9.9866 115.235 10.2006C115.595 10.4147 115.879 10.712 116.086 11.0959C116.292 11.4798 116.395 11.9351 116.395 12.4651V19.5115H119.288V11.7805C119.288 10.8818 119.096 10.0902 118.714 9.40563L118.716 9.40393ZM126.661 19.7748C125.614 19.7748 124.69 19.5642 123.889 19.1446C123.085 18.725 122.463 18.1389 122.022 17.3881C121.58 16.6372 121.359 15.7675 121.359 14.7822V7.49283H124.252V14.6938C124.252 15.1797 124.356 15.6078 124.561 15.9747C124.767 16.3433 125.054 16.627 125.423 16.8258C125.791 17.0245 126.211 17.1248 126.681 17.1248C127.152 17.1248 127.59 17.0262 127.952 16.8258C128.312 16.627 128.596 16.3433 128.803 15.9747C129.009 15.6061 129.112 15.1797 129.112 14.6938V7.49283H132.005V14.7822C132.005 15.7692 131.781 16.6372 131.331 17.3881C130.881 18.1389 130.259 18.725 129.464 19.1446C128.669 19.5642 127.733 19.7748 126.659 19.7748H126.661ZM146.11 10.3196C145.571 9.37675 144.848 8.6259 143.934 8.06701C143.02 7.50812 141.997 7.22782 140.864 7.22782C139.937 7.22782 139.12 7.40789 138.413 7.76973C137.932 8.01605 137.521 8.32862 137.176 8.70744V2.98434H134.283V19.5098H137V18.1474C137.387 18.6112 137.869 18.9815 138.447 19.255C139.176 19.6015 139.974 19.7748 140.844 19.7748C142.007 19.7748 143.045 19.4979 143.958 18.9458C144.87 18.3937 145.592 17.6395 146.122 16.6814C146.652 15.725 146.917 14.6633 146.917 13.5013C146.917 12.3394 146.648 11.2624 146.11 10.3213V10.3196ZM143.482 15.3784C143.195 15.9237 142.794 16.3501 142.278 16.6593C141.761 16.9685 141.173 17.1231 140.511 17.1231C139.848 17.1231 139.306 16.9685 138.799 16.6593C138.291 16.3501 137.893 15.9237 137.606 15.3784C137.319 14.8331 137.174 14.208 137.174 13.5013C137.174 12.7946 137.319 12.1865 137.606 11.6344C137.893 11.0823 138.291 10.6508 138.799 10.3416C139.306 10.0325 139.877 9.87788 140.511 9.87788C141.144 9.87788 141.763 10.0359 142.278 10.3535C142.792 10.6712 143.195 11.0976 143.482 11.6344C143.769 12.1729 143.913 12.7946 143.913 13.5013C143.913 14.208 143.769 14.8348 143.482 15.3784ZM159.291 10.8394C159.026 10.1395 158.642 9.51774 158.142 8.97244C157.641 8.42714 157.035 8.00076 156.319 7.69158C155.604 7.38241 154.777 7.22782 153.834 7.22782C152.715 7.22782 151.702 7.49962 150.797 8.04492C149.891 8.59022 149.176 9.32918 148.655 10.2652C148.131 11.2012 147.87 12.2714 147.87 13.4792C147.87 14.6871 148.128 15.7029 148.643 16.6593C149.158 17.6174 149.879 18.375 150.807 18.9339C151.735 19.4945 152.817 19.7731 154.053 19.7731C154.877 19.7731 155.633 19.6474 156.318 19.3977C157.002 19.148 157.595 18.8014 158.096 18.3598C158.597 17.9181 158.964 17.4102 159.201 16.836L156.86 15.6876C156.595 16.1599 156.229 16.5353 155.766 16.8139C155.302 17.0942 154.738 17.2335 154.075 17.2335C153.413 17.2335 152.827 17.0789 152.319 16.7697C151.811 16.4606 151.427 16.0223 151.171 15.4549C151.013 15.1083 150.914 14.7278 150.875 14.3167H159.53C159.59 14.1553 159.629 13.9634 159.651 13.7425C159.673 13.5217 159.685 13.3077 159.685 13.1021C159.685 12.2918 159.552 11.5376 159.287 10.8377L159.291 10.8394ZM152.392 10.0664C152.862 9.76406 153.401 9.61287 154.004 9.61287C154.607 9.61287 155.178 9.76746 155.628 10.0766C156.077 10.3858 156.401 10.8054 156.6 11.3354C156.69 11.5766 156.746 11.8348 156.766 12.1083H151.108C151.157 11.8518 151.227 11.6123 151.32 11.3898C151.563 10.8088 151.92 10.3671 152.392 10.0647V10.0664ZM48.0035 7.50302V4.11061H45.1241V7.50302H43.1094V10.0766H45.1241V19.5081H48.0035V10.0766H50.0182V7.50302H48.0035ZM52.9316 2.41016C51.9922 2.41016 51.2311 3.1712 51.2311 4.11061C51.2311 5.05002 51.9922 5.81106 52.9316 5.81106C53.871 5.81106 54.632 5.05002 54.632 4.11061C54.632 3.1712 53.871 2.41016 52.9316 2.41016Z"></path><path d="M24.0068 0H23.9915C23.9915 0 23.983 0 23.9779 0C20.4547 0.00509626 17.098 1.38958 14.5923 3.82559C13.3097 3.28199 11.9287 3 10.5017 3C4.71065 3 0 7.71065 0 13.5C0 19.2894 4.71065 24 10.5 24C11.9049 24 13.2945 23.7129 14.5804 23.1727C17.013 25.5391 20.3307 27 23.9847 27C31.4287 27 37.4847 20.9439 37.4847 13.5C37.4847 6.05606 31.4405 0.0118913 24.0068 0ZM23.9847 24C18.1954 24 13.4847 19.2894 13.4847 13.5H10.4847C10.4847 16.1484 11.2542 18.6183 12.5759 20.7044C11.9032 20.8981 11.205 21 10.5 21C6.36523 21 3 17.6348 3 13.5C3 9.36523 6.36523 6 10.5 6C12.1376 6 13.6937 6.51812 14.9983 7.4983C16.906 8.93035 18 11.1183 18 13.5H21C21 10.359 19.6393 7.45923 17.2491 5.4581C19.1263 3.88335 21.5062 3.0017 23.9915 3C29.7775 3.0034 34.483 7.71234 34.483 13.5C34.483 19.2877 29.7724 24 23.983 24H23.9847Z"></path></svg></div><div class="g-lg"><svg viewBox="0 0 24 24" fill="#7AB55C" style="width:24px;height:24px" aria-hidden="true"><path d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z"></path></svg><span class="g-pl-n">Shopify</span></div><div class="g-lg"><svg viewBox="0 0 24 24" fill="#F71963" style="width:24px;height:24px" aria-hidden="true"><path d="M22.2027 1.7925H4.2812c-1.3897 0-2.2795 1.4698-1.6293 2.6917l1.7927 3.3773H1.1947a1.2 1.2 0 0 0-.5873.1537 1.1924 1.1924 0 0 0-.4356.421 1.1847 1.1847 0 0 0-.0342 1.1683l5.766 10.858c.1017.191.2537.3507.4399.4622a1.1996 1.1996 0 0 0 1.2326 0 1.1913 1.1913 0 0 0 .4398-.4623l1.566-2.933 1.9647 3.7006c.6914 1.3016 2.5645 1.304 3.2584.0038L23.7878 4.416c.635-1.1895-.2314-2.6235-1.5851-2.6235ZM14.1524 8.978l-3.8733 7.2533a.7932.7932 0 0 1-.2927.3074.7986.7986 0 0 1-.82 0 .7933.7933 0 0 1-.2927-.3074L5.0378 9.0086a.7883.7883 0 0 1 .0208-.7776.7933.7933 0 0 1 .2891-.281.7985.7985 0 0 1 .3906-.1033h7.7307a.7769.7769 0 0 1 .381.0998.7717.7717 0 0 1 .2823.2736.7672.7672 0 0 1 .02.758z"></path></svg><span class="g-pl-n">VTEX</span></div><div class="g-lg"><svg viewBox="0 0 24 24" fill="#DF0067" style="width:24px;height:24px" aria-hidden="true"><path d="M11.558 1.034C5.174 1.034 0 6.21 0 12.592c0 1.258.201 2.47.574 3.597l.002-.007a12.415 12.415 0 01.53-1.787l.011-.03c.085-.222.179-.442.277-.66l.084-.181c.08-.171.165-.34.253-.507.036-.068.07-.136.108-.203.02-.038.044-.073.064-.11.094-.166.19-.332.29-.493l.075-.114c.125-.195.256-.386.393-.573l.035-.05c.144-.193.295-.38.451-.563l.1-.118c.155-.177.315-.35.481-.517l.099-.097a10.321 10.321 0 01.546-.503c.74-2.48 3.005-4.285 5.686-4.285 1.079 0 2.152.31 3.071.873a6.017 6.017 0 012.211 2.407l.007.015.04.074v.003l.004.002a9.925 9.925 0 011.567 1.198c.04.037.081.071.12.109.002 0 .006.005.007.006l-.002-.006-.001-.004v-.003l.042-.084c.377-2.384 1.43-4.102 2.67-4.102.934 0 1.762.975 2.276 2.476l.005.016.001.002c.145.158.287.331.424.521l.007.01.021.067-.02-.078c-1.542-4.569-5.863-7.857-10.952-7.857zM9.927 5.477C7.586 5.52 5.34 7.132 4.574 9.365l-.012.034a10.14 10.14 0 011.315-.895c2.806-1.656 6.479-1.646 9.278.016-.895-1.653-2.631-2.819-4.5-3.004a5.14 5.14 0 00-.728-.039zm9.834.5a1.36 1.36 0 00-.39.067c-1.265.562-1.719 2.073-2.031 3.303l-.016.072c.365-.62.808-1.215 1.396-1.642.835-.687 2.105-.655 2.916.053.308.326.141.008.031-.22-.342-.75-1.025-1.653-1.906-1.634zM21.67 7.98zm-9.32.335l-1.07 3.27-.002.005-.006.002-4.498 1.112h-.009l4.456 1.087c.105.11.227.205.36.28h.002c.042.024.085.045.129.065l.01.005c.041.018.083.033.126.047l.021.008c.04.013.08.023.12.032l.033.008a1.677 1.677 0 00.318.033 1.546 1.546 0 001.43-.948c.08-.186.123-.39.123-.604v-.011l-.001-.012c-.001-.054-.004-.107-.01-.16l-.001-.002a1.506 1.506 0 00-.026-.153l-.001-.004a1.511 1.511 0 00-.096-.288v-.003a1.521 1.521 0 00-.348-.49v-.003zm3.148.626c.048 1.008.036 2.046-.1 3.057-.17 2.018-1.19 3.798-1.972 5.616l-.03.08-.035.086c1.51-1.522 3.17-3.04 3.969-5.082.383-.636.118-1.342-.115-1.976-.17-.877-1.069-1.278-1.717-1.781zm6.172.572l-.588 2.688a1.764 1.764 0 00-.047.2c-.002.02-.007.04-.01.06a1.76 1.76 0 00-.016.222l-.002.031h.003c0 .628.297 1.136.663 1.137a.41.41 0 00.182-.045l.027-.015a.537.537 0 00.07-.047c.013-.01.024-.022.036-.033a.752.752 0 00.137-.168l.03-.054a1.23 1.23 0 00.052-.108l.017-.04c.02-.053.038-.108.053-.166l.002-.002.001-.003.404-.451-.407-.456v.001l-.02-.063zm-4.381.856c.69 1.716.85 3.707.091 5.43-.49 1.368-1.587 2.463-1.874 3.905.73.115 1.468.176 2.21.186 2.166.029 4.332-.42 6.284-1.365-2.04-2.869-4.121-5.755-6.711-8.156zm-4.948.977a.583.583 0 110 1.166.583.583 0 010-1.166zm9.352.37c.138 0 .249.19.249.426s-.111.426-.249.426c-.137 0-.248-.19-.248-.426 0-.235.11-.426.248-.426zm-4.044.184c-.016.112-.033.209-.05.29l-.006.023c-.01.05-.022.094-.033.128-.48 1.417-1.275 2.52-2.36 3.697-.147.16-.301.32-.459.484a58.883 58.883 0 01-1.196 1.205c-.112.11-.259.261-.425.436-.103.287-.22.61-.318.95-.044-.016-.086-.031-.131-.049-2.108-.815-3.519-1.904-3.519-1.904s1.086 1.414 2.915 2.74c.177.129.351.24.522.339-.075 1.194.452 2.34 2.83 2.682a4.81 4.81 0 001.228.008l-.01-.029a.062.062 0 00-.004-.01s-.167-.133-.379-.377a3.842 3.842 0 01-.584-.897 3.382 3.382 0 01-.266-.862 3.176 3.176 0 01-.006-.972c.017-.12.04-.241.072-.366.093-.374.255-.772.507-1.192l.002-.003.241-.404c1.103-1.86 1.797-3.275 1.506-5.441a8.943 8.943 0 00-.078-.476zm4.668.576zm.013.203l.003.036v.01c0 .013-.003.025-.003.038 0-.014.003-.028.003-.043 0-.014-.002-.026-.003-.04zm-.012.275v.001l-.002.01-.002.014.004-.025zm1.353 5.928c-2.553 1.138-5.44 1.44-8.192 1.007-.14 1.108.384 2.218 1.214 2.93l.012.01c2.703-.433 4.975-2.168 6.966-3.946z"></path></svg><span class="g-pl-n">PrestaShop</span></div><div class="g-lg"><svg viewBox="0 0 24 24" fill="#EE672F" style="width:24px;height:24px" aria-hidden="true"><path d="M12 24l-4.455-2.572v-12l2.97-1.715v12.001l1.485.902 1.485-.902V7.713l2.971 1.715v12L12 24zM22.391 6v12l-2.969 1.714V7.713L12 3.43 4.574 7.713v12.001L1.609 18V6L12 0l10.391 6z"></path></svg><span class="g-pl-n">Magento</span></div></div></div></div>
+          <p>VTEX, PrestaShop y Magento llegan pronto. ¿Tu plataforma no está? Contanos cuál en la demo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="g-planes" id="planes">
+      <div class="g-in g-centro g-rev">
+        <h2 class="g-h2">Un plan según lo que necesita tu tienda</h2>
+        <p class="g-baj">El precio depende de tu tráfico. Lo definimos juntos en la demo.</p>
+      </div>
+      <article class="g-plan g-rev">
+        <h3>Esencial</h3>
+        <p>Para empezar a atender a tus compradores con IA.</p>
+        <a class="g-btn g-btn--borde" href="#demo">Empezar con Esencial</a>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Asesor con tu catálogo y tu marca</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Contactos, aviso de stock y derivación</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Shopping Intelligence</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Integración con tu plataforma</li>
+        </ul>
+      </article>
+      <article class="g-plan dest g-rev">
+        <span class="g-plan-b">Recomendado</span>
+        <h3>Crecimiento</h3>
+        <p>Para tiendas con más visitas y consultas cada mes.</p>
+        <a class="g-btn g-btn--rojo" href="#demo">Empezar con Crecimiento</a>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Todo lo de Esencial</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Apoyo directo por WhatsApp</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Reporte mensual con acciones concretas</li>
+        </ul>
+      </article>
+      <article class="g-plan g-rev">
+        <h3>A medida</h3>
+        <p>Para marcas con mucho volumen o necesidades propias.</p>
+        <a class="g-btn g-btn--borde" href="#demo">Hablar con nosotros</a>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Todo lo de Crecimiento</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Integraciones según tu tienda</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>El asesor sin la marca Guidelia</li>
+        </ul>
+      </article>
+      <p class="g-planes-pie">Hosting y costos de IA incluidos · Puesta en marcha con nuestro equipo · Sin permanencia, mes a mes</p>
+    </section>
+
+    <section class="g-faq-sec" id="faq">
+      <div class="g-in">
+        <h2 class="g-h2 g-rev">Preguntas frecuentes</h2>
+        <div class="g-faq">
+          <details><summary>¿Cómo se calcula el precio?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Según el plan y el volumen de tu tienda. En la demo miramos tus visitas reales y te pasamos una propuesta concreta.</p></details>
+          <details><summary>¿Cuánto tarda en estar funcionando?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Nosotros conectamos tu catálogo, lo configuramos con tu marca y lo probamos con preguntas reales de tu rubro. En tu sitio solo se agrega una línea de código.</p></details>
+          <details><summary>¿Cómo se miden las ventas asistidas?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Separamos las ventas directas (el producto recomendado está en la orden) de las influenciadas (la persona chateó antes de comprar, dentro de unos 7 días). Solo contamos órdenes pagadas, y en el piloto comparamos con y sin conversación.</p></details>
+          <details><summary>¿Qué cuenta como una conversación?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Una charla completa de un visitante con el asesor, sin importar cuántos mensajes tenga. Si vuelve otro día, es otra conversación.</p></details>
+          <details><summary>¿Qué plan me conviene?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Esencial para empezar, Crecimiento si querés apoyo directo y un reporte mensual, y A medida si necesitás integraciones propias o el asesor sin la marca Guidelia. Lo vemos juntos en la demo.</p></details>
+          <details><summary>¿Puedo cambiar de plan?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Sí. Podés empezar por uno y pasar a otro cuando lo necesites.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="g-cierre" id="demo">
+      <div class="g-in">
+        <div class="g-rev">
+          <h2 class="g-h2">Tu tienda atendiendo a toda hora. Probalo hoy.</h2>
+          <p class="g-baj">Armamos una demo con tus productos reales. Te toma un minuto.</p>
+          <ol class="g-pasos3"><li><b>1</b>Llenás el formulario</li><li><b>2</b>Te mostramos la demo con tu catálogo</li><li><b>3</b>Lo activás y lo medimos 60 días</li></ol>
+        </div>
+        <form class="g-form" onSubmit="{{noEnviar}}">
+          <div class="g-campo"><label for="g-tienda">Dirección de tu tienda</label><input id="g-tienda" type="url" inputmode="url" placeholder="https://tutienda.com" autocomplete="url" onChange="{{cTienda}}"></div>
+          <div class="g-campo"><label for="g-nombre">Tu nombre</label><input id="g-nombre" type="text" placeholder="Nombre y apellido" autocomplete="name" onChange="{{cNombre}}"></div>
+          <div class="g-campo"><label for="g-email">Email</label><input id="g-email" type="email" inputmode="email" placeholder="vos@tutienda.com" autocomplete="email" onChange="{{cEmail}}"></div>
+          <div class="g-campo"><label for="g-tel">Teléfono</label><div class="g-tel2"><div class="g-sel"><select id="g-pref" aria-label="Código de país"><option>+54</option><option>+598</option><option>+56</option><option>+52</option><option>+57</option><option>+51</option><option>+1</option><option>+34</option></select></div><input id="g-tel" type="tel" inputmode="tel" placeholder="11 2345 6789" autocomplete="tel-national"></div><small>Con código de área, sin 0 ni 15.</small></div>
+          <div class="g-campo"><label for="g-visitas">Visitas por mes</label><div class="g-sel"><select id="g-visitas" onChange="{{cVisitas}}"><option value="">Elegí un rango</option><option>Menos de 5.000</option><option>De 5.000 a 10.000</option><option>De 10.000 a 50.000</option><option>Más de 50.000</option></select></div></div>
+          <div class="g-campo"><label for="g-plat">Plataforma</label><div class="g-sel"><select id="g-plat"><option>Tiendanube</option><option>Shopify</option><option>WooCommerce</option><option>VTEX</option><option>PrestaShop</option><option>Magento</option><option>Otra</option></select></div></div>
+          <sc-if value="{{nota}}" hint-placeholder-val="{{ false }}"><p class="g-nota {{notaCls}}" role="status">{{notaTxt}}</p></sc-if>
+          <button type="button" class="g-btn g-btn--rojo" onClick="{{enviar}}">Quiero mi demo gratis</button>
+          <p class="g-legal">Al enviar aceptás que te contactemos por esta solicitud.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="g-pie">
+    <details><summary>Producto<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><div><a href="/producto/">El asesor</a><a href="/shopping-intelligence/">Shopping Intelligence</a><a href="/planes/">Planes</a><a href="/calculadora/">Calculadora</a></div></details>
+    <details><summary>Recursos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><div><a href="/blog/">Blog</a><a href="/demo/">Pedí tu demo</a></div></details>
+    <details><summary>Legal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><div><a href="https://guidelia.com.ar/privacidad/">Política de privacidad</a></div></details>
+    <img src="/img/logo-guidelia-sobre-oscuro.svg" alt="Guidelia">
+    <p>Guidelia es un asesor de compras con IA para tiendas online. Atiende a cada comprador dentro de tu tienda, responde con tu catálogo real, recomienda productos y los suma al carrito, a cualquier hora.</p>
+    <small>© 2026 Guidelia · Asesor de compras con IA</small>
+  </footer>
+
+  <div class="g-preg fuera" id="g-preg">
+    <a href="#asesor" onClick="{{preguntar}}" aria-label="Ver cómo responde el asesor">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.2 4.9 10.6 12 12-7.1 1.4-11.1 5.8-12 12-.9-6.2-4.9-10.6-12-12C7.1 10.6 11.1 6.2 12 0Z"></path></svg>
+      <span class="g-preg-t" id="g-preg-t">Busco algo para alisar el pelo</span>
+      <b>Ver respuesta</b>
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":9230}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // Arranca con la conversación completa: si la animación no corre, igual se entiende.
+    this.state = { uc: 0, s: 7, n: 0, rub: 0, menu: false, datos: {}, nota: "" };
+    this.TXTS = ["Busco algo para alisar. ¿Qué me conviene?", "¿Dónde está mi pedido? Es el #4821", "Tengo un local y quiero comprar por mayor"];
+    this.DUR = [700, 1700, 450, 900, 1000, 1300, 1200, 3400];
+    this.RUBROS = ["bazar", "muebles y deco", "jugueterías", "belleza"];
+    // Una pregunta por caso de uso del chat de arriba: «Ver respuesta» muestra justo esa conversación
+    this.PREG = ["Busco algo para alisar el pelo", "¿Dónde está mi pedido?", "Quiero comprar por mayor"];
+  }
+  componentDidMount() {
+    var self = this;
+    var raiz = document.getElementById("g-raiz");
+    this.quieto = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+    // Aparición suave al entrar en pantalla: solo se activa si hay JS y movimiento permitido
+    if (window.IntersectionObserver && !this.quieto && raiz) {
+      raiz.classList.remove("g-sin-anim");
+      raiz.classList.add("g-anim");
+      this.io = new IntersectionObserver(function (ents) {
+        ents.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("vis"); self.io.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+      document.querySelectorAll(".g-rev").forEach(function (el) { self.io.observe(el); });
+    }
+
+    // Píldora de capítulos, puntos del carrusel y barra de pregunta: cambian solos, sin volver a dibujar la página
+    var pild = [].slice.call(document.querySelectorAll(".g-pild button")), ind = document.getElementById("g-pild-ind");
+    this.marcarCap = function (i) {
+      pild.forEach(function (b, k) { b.classList.toggle("on", k === i); });
+      var b = pild[i];
+      if (b && ind) { b.parentNode.classList.add("listo"); ind.style.width = b.offsetWidth + "px"; ind.style.transform = "translateX(" + (b.offsetLeft - 4) + "px)"; }
+    };
+    this.capAct = 0;
+    this.marcarCap(0);
+    this.alBajar = function () {
+      if (self.raf) return;
+      self.raf = requestAnimationFrame(function () {
+        self.raf = 0;
+        var mitad = window.innerHeight * 0.5, act = 0;
+        for (var i = 0; i < 3; i++) { var c = document.getElementById("cap-" + i); if (c && c.getBoundingClientRect().top < mitad) act = i; }
+        if (act !== self.capAct) { self.capAct = act; self.marcarCap(act); }
+        var bar = document.getElementById("g-bar"), y = window.scrollY || 0;
+        if (bar) { var antes = bar.classList.contains("pill"), abajo = antes ? y > 8 : y > 40; if (antes !== abajo) bar.classList.toggle("pill", abajo); }
+        var preg = document.getElementById("g-preg"), asesor = document.getElementById("asesor"), demo = document.getElementById("demo");
+        if (preg && asesor && demo) {
+          var pasoAsesor = asesor.getBoundingClientRect().bottom < 60;
+          var enForm = demo.getBoundingClientRect().top < window.innerHeight * 0.85;
+          preg.classList.toggle("fuera", !pasoAsesor || enForm);
+        }
+      });
+    };
+    window.addEventListener("scroll", this.alBajar, { passive: true });
+    this.alBajar();
+    var car = document.getElementById("g-car"), puntos = [].slice.call(document.querySelectorAll("#g-puntos i"));
+    this.alDeslizar = function () {
+      var w = car.firstElementChild ? car.firstElementChild.offsetWidth + 12 : 1;
+      var i = Math.min(puntos.length - 1, Math.round(car.scrollLeft / w));
+      puntos.forEach(function (p, k) { p.classList.toggle("on", k === i); });
+    };
+    if (car) car.addEventListener("scroll", this.alDeslizar, { passive: true });
+
+    if (this.quieto) return;
+    // La barra de abajo escribe preguntas reales de compradores, una por vez
+    var t = document.getElementById("g-preg-t"), qi = 0, ci = 0, borrando = false;
+    this.preguntaActual = 0;
+    this.pausa = 0;
+    this.tipeo = setInterval(function () {
+      if (!t || document.hidden) return;
+      var q = self.PREG[qi];
+      if (!borrando) { ci++; t.textContent = q.slice(0, ci); if (ci >= q.length) { borrando = true; self.pausa = 30; self.preguntaActual = qi; } }
+      else if (self.pausa > 0) { self.pausa--; }
+      else { ci -= 2; t.textContent = q.slice(0, Math.max(0, ci)); if (ci <= 0) { borrando = false; ci = 0; qi = (qi + 1) % self.PREG.length; } }
+    }, 55);
+    this.relojRubro = setInterval(function () { if (!document.hidden) self.setState({ rub: (self.state.rub + 1) % 4 }); }, 2400);
+    this.arranque = setTimeout(function () { self.ir(0, 0); }, 1200);
+  }
+  componentWillUnmount() {
+    clearInterval(this.relojRubro); clearInterval(this.tipeo); clearTimeout(this.arranque); clearTimeout(this.t); clearInterval(this.tip);
+    window.removeEventListener("scroll", this.alBajar);
+    if (this.io) this.io.disconnect();
+  }
+  ir(s, uc) {
+    var self = this;
+    clearTimeout(this.t); clearInterval(this.tip);
+    var st = { s: s, uc: uc };
+    if (s <= 1) st.n = 0;
+    this.setState(st);
+    if (s === 1) {
+      var txt = this.TXTS[uc];
+      this.tip = setInterval(function () {
+        var n = (self.state.n || 0) + 1;
+        if (n >= txt.length) { n = txt.length; clearInterval(self.tip); }
+        self.setState({ n: n });
+      }, 38);
+    }
+    if (this.quieto) return;
+    this.t = setTimeout(function () {
+      if (document.hidden) { self.ir(s, uc); return; }
+      if (s + 1 < self.DUR.length) self.ir(s + 1, uc); else self.ir(0, (uc + 1) % 3);
+    }, this.DUR[s]);
+  }
+  elegir(uc) {
+    clearTimeout(this.arranque);
+    if (this.quieto) { this.setState({ uc: uc, s: 7, n: this.TXTS[uc].length }); return; }
+    this.ir(0, uc);
+  }
+  irA(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 140, behavior: this.quieto ? "auto" : "smooth" });
+  }
+  renderVals() {
+    var self = this, st = this.state || {};
+    var uc = st.uc || 0, s = st.s == null ? 7 : st.s, n = st.n || 0;
+    var typing = s === 1, txt = this.TXTS[uc];
+    var es = function (i) { return uc === i; };
+    var cambio = function (k) { return function (e) { var d = Object.assign({}, (self.state || {}).datos); d[k] = e && e.target ? e.target.value : ""; self.setState({ datos: d }); }; };
+    var nombres = ["Recomienda: el asesor sugiere un cepillo y lo suma al carrito.", "Pedidos: el asesor muestra en qué estado está un pedido.", "Deriva: el asesor toma los datos de un mayorista y se los pasa al equipo."];
+    return {
+      menuAbierto: !!st.menu, menuNo: !st.menu,
+      menuExp: st.menu ? "true" : "false", menuLabel: st.menu ? "Cerrar menú" : "Abrir menú",
+      menuToggle: function () { self.setState({ menu: !self.state.menu }); },
+      menuCerrar: function () { self.setState({ menu: false }); },
+      rubros: this.RUBROS.map(function (t, i) { return { t: t, on: i === (st.rub || 0) }; }),
+      tc0: es(0) ? "on" : "", tc1: es(1) ? "on" : "", tc2: es(2) ? "on" : "",
+      ts0: es(0) ? "true" : "false", ts1: es(1) ? "true" : "false", ts2: es(2) ? "true" : "false",
+      pick0: function () { self.elegir(0); }, pick1: function () { self.elegir(1); }, pick2: function () { self.elegir(2); },
+      chatLabel: "Ejemplo de conversación. " + nombres[uc],
+      u0: es(0) && s >= 2, u1: es(1) && s >= 2, u2: es(2) && s >= 2,
+      dots: s === 3,
+      a0: es(0) && s >= 4, a1: es(1) && s >= 4, a2: es(2) && s >= 4,
+      x0: es(0) && s >= 5, x1: es(1) && s >= 5, x2: es(2) && s >= 5,
+      tap: es(0) && s === 5,
+      addOk: s >= 6, addNo: s < 6, addCls: s >= 6 ? "on" : "",
+      f0: es(0) && s >= 6, f2: es(2) && s >= 6, carro: es(0) && s >= 6,
+      typing: typing,
+      inTxt: typing ? txt.slice(0, n) : "Escribí tu consulta…",
+      inPh: typing ? "" : "ph", inOn: typing ? "on" : "",
+      irCap0: function () { self.irA("cap-0"); }, irCap1: function () { self.irA("cap-1"); }, irCap2: function () { self.irA("cap-2"); },
+      preguntar: function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        var q = self.preguntaActual || 0;
+        self.elegir(q);
+        var el = document.getElementById("asesor");
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: self.quieto ? "auto" : "smooth" });
+      },
+      noEnviar: function (e) { if (e && e.preventDefault) e.preventDefault(); },
+      cTienda: cambio("tienda"), cNombre: cambio("nombre"), cEmail: cambio("email"), cVisitas: cambio("visitas"),
+      enviar: function () {
+        var d = (self.state || {}).datos || {}, falta = [];
+        var v = function (k) { return d[k] ? String(d[k]).trim() : ""; };
+        if (!v("tienda")) falta.push("la dirección de tu tienda");
+        if (!v("nombre")) falta.push("tu nombre");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))) falta.push("un email válido");
+        if (!v("visitas")) falta.push("las visitas por mes");
+        var lista = falta.length < 2 ? falta.join("") : falta.slice(0, -1).join(", ") + " y " + falta[falta.length - 1];
+        self.setState({ nota: falta.length ? "Nos falta " + lista + "." : "ok" });
+      },
+      nota: !!st.nota,
+      notaCls: st.nota === "ok" ? "ok" : "mal",
+      notaTxt: st.nota === "ok" ? "Listo, recibimos tus datos. Te escribimos para coordinar la demo con tu catálogo." : st.nota
+    };
+  }
+}
+
+// Sitio (version-prueba, celular): el formulario envía de verdad a /api/demo, igual que guidelia.com.ar.
+var GdPrevEnvioMovil = Component;
+Component = class extends GdPrevEnvioMovil {
+  renderVals() {
+    var v = super.renderVals() || {};
+    var self = this, env = (this.state || {}).gdEnvio;
+    v.enviar = function () { self.gdEnviar(); };
+    if (env) { v.nota = true; v.notaCls = env.clase; v.notaTxt = env.texto; }
+    return v;
+  }
+  gdEnviar() {
+    var self = this;
+    if (this.gdOcupado) return;
+    var $ = function (id) { return document.getElementById(id); };
+    var val = function (id) { var el = $(id); return el ? String(el.value || "").trim() : ""; };
+    var aviso = function (texto, clase) { self.setState({ gdEnvio: { texto: texto, clase: clase } }); };
+    // Número en formato internacional (+549... para celulares argentinos), o null si no tiene la cantidad de dígitos correcta.
+    var telefono = function () {
+      var pref = val("g-pref") || "+54";
+      var d = val("g-tel").replace(/\D/g, "").replace(/^0+/, "");
+      if (pref === "+54") {
+        if (d.indexOf("549") === 0) d = d.slice(3); else if (d.indexOf("54") === 0) d = d.slice(2);
+        return d.length === 10 ? "+549" + d : null;
+      }
+      if (pref === "+1") return d.length === 10 ? "+1" + d : null;
+      return d.length >= 7 && d.length <= 11 ? pref + d : null;
+    };
+    var datos = { nombre: val("g-nombre"), tienda: val("g-tienda"), email: val("g-email"), visitas: val("g-visitas"), plataforma: val("g-plat"), sitio_web: "" };
+    var tel = telefono();
+    if (!datos.tienda || !datos.nombre) return aviso("Completá la dirección de tu tienda y tu nombre.", "mal");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(datos.email)) return aviso("Revisá el email.", "mal");
+    if (!tel) return aviso("Revisá el teléfono: con código de área, sin 0 ni 15.", "mal");
+    if (!datos.visitas) return aviso("Elegí cuántas visitas mensuales tiene tu tienda, aproximadamente.", "mal");
+    this.gdOcupado = true;
+    aviso("Enviando…", "ok");
+    datos.telefono = tel;
+    fetch("/api/demo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) })
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { j.ok = res.ok && j.ok !== false; j.status = res.status; return j; }); })
+      .catch(function () { return { ok: false, status: 0, error: "No hay conexión. Probá de nuevo." }; })
+      .then(function (r) {
+        if (!r.ok) {
+          self.gdOcupado = false;
+          return aviso(r.status === 503 ? "El formulario no está disponible por ahora. Probá de nuevo más tarde." : (r.error || "No pudimos enviar tu solicitud. Probá de nuevo."), "mal");
+        }
+        aviso("¡Listo! Recibimos tu solicitud. Te llevamos a la página de próximos pasos…", "ok");
+        try { sessionStorage.setItem("gd_demo", JSON.stringify({ n: datos.nombre.split(/\s+/)[0].slice(0, 30), p: datos.plataforma, v: datos.visitas, t: Date.now() })); } catch (e) {}
+        window.location.assign("/gracias/");
+      });
+  }
+};
+</script>
+</body>
+</html>
