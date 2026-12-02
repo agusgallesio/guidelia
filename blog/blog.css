@@ -327,3 +327,13 @@ a[href="#planes"], a[href="/#planes"] { display: none !important; }
 .cuerpo-articulo .captura img { display: block; width: 100%; height: auto; border-radius: var(--r-lg); box-shadow: 0 0 0 1px var(--linea), 0 10px 30px rgba(7,44,59,.10); background: #111; }
 .cuerpo-articulo .captura figcaption { margin-top: 10px; font-size: 13.5px; color: var(--texto-2); text-align: center; }
 .cuerpo-articulo .captura--angosta { max-width: 520px; margin-left: auto; margin-right: auto; }
+
+/* Fotos reales en el blog (2-dic-2026): Unsplash, licencia libre */
+.portada.con-foto > img.foto { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; z-index: 0; }
+.portada.con-foto .escena, .portada.con-foto .est { display: none; }
+.tarjeta .portada.con-foto::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(6,26,35,.35) 0%, rgba(6,26,35,0) 45%); }
+.tarjeta .portada.con-foto > img.foto { transition: transform .6s cubic-bezier(.22,1,.36,1); }
+.tarjeta:hover .portada.con-foto > img.foto { transform: scale(1.04); }
+.art-hero.con-foto { min-height: clamp(380px, 44vw, 540px); }
+.art-hero.con-foto > img.foto { position: absolute; z-index: 0; }
+.art-hero.con-foto::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(0deg, rgba(4,20,27,.94) 0%, rgba(4,20,27,.72) 40%, rgba(4,20,27,.18) 100%); }
