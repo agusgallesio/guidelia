@@ -1,5 +1,5 @@
 /* Hero animado de Guidelia. Se anima solo transform y opacity; los cambios de color/borde/tipografía de la
-   escena «Tu marca» son cambios de estado puntuales (no transiciones). Tokens del sitio con respaldo.
+   escena "Tu marca" son cambios de estado puntuales (no transiciones). Tokens del sitio con respaldo.
    Las escenas muestran páginas web claras sobre el degradé petróleo, así que se ven igual en tema claro y oscuro;
    el tema oscuro (data-theme="dark") solo afina el marco del escenario. */
 .ha {

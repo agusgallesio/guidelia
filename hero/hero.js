@@ -60,7 +60,7 @@
       masBuscado: { t: "Lo más buscado", filas: [["Alisadores", 128], ["Secadores", 94], ["Rizadores", 61]] },
       grafico: { t: "Conversaciones", s: "Últimos 14 días", total: 1284, unidad: "con tus clientes" },
       sinStock: { t: "Buscaron y no había", tags: [["Plancha de 4 cm", 12], ["Secador compacto", 9], ["Difusor universal", 6]] },
-      sinRespuesta: { t: "Para sumar a tus fichas", n: 7, ej: "«¿Sirve para pelo muy rizado?»" },
+      sinRespuesta: { t: "Para sumar a tus fichas", n: 7, ej: "\"¿Sirve para pelo muy rizado?\"" },
       contactos: { t: "Contactos para llamar", filas: [["Mayoristas", 27], ["Avisos de stock", 18]] },
       potenciar: {
         t: "Potenciá lo que querés vender", badge: "Potenciado", vista: "Así lo ve tu cliente", recomendado: "Recomendado",
@@ -207,7 +207,7 @@
     el.setAttribute("role", "img");
     el.setAttribute("aria-label", C.aria);
     construir(el);
-    // tipografía «elegante» del ejemplo de personalización (se pide una sola vez)
+    // tipografía "elegante" del ejemplo de personalización (se pide una sola vez)
     if (!document.getElementById("ha-fuente")) {
       var lf = document.createElement("link");
       lf.id = "ha-fuente"; lf.rel = "stylesheet";
@@ -282,7 +282,7 @@
         claves.push([tIn[i], Math.max(0, prev)]);
         x.abajo = abajo + pad - vh;
       });
-      // justo antes de tocar «Agregar al carrito», el chat baja lo necesario para que se vea el botón
+      // justo antes de tocar "Agregar al carrito", el chat baja lo necesario para que se vea el botón
       claves.push([T.add1 - 0.5, msgs[4].abajo], [T.add2 - 0.5, msgs[5].abajo]);
       claves.sort(function (x, y) { return x[0] - y[0]; });
       for (var k = 1; k < claves.length; k++) claves[k][1] = Math.max(0, claves[k][1], claves[k - 1][1]);
@@ -350,7 +350,7 @@
       var mk = C.marca, claro = n >= 2;
       texto(nom, n >= 0 ? mk.nombre : C.asesor);
       ph.style.opacity = n >= 1 ? 1 : 0; chispaAv.style.opacity = n >= 1 ? 0 : 1;
-      // el «color de marca» pasa a blanco y grafito: encabezado blanco, burbuja del cliente grafito
+      // el "color de marca" pasa a blanco y grafito: encabezado blanco, burbuja del cliente grafito
       wm.style.setProperty("--pc", claro ? mk.color : "");
       wm.style.setProperty("--hb", claro ? "#FFFFFF" : "");
       wm.style.setProperty("--ht", claro ? "#0B2833" : "");
