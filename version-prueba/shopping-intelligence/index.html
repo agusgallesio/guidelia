@@ -738,7 +738,7 @@ a{color:#0E4A62}a:hover{color:#072C3B}
     <section class="g-osc" id="panel">
       <div class="g-in g-centro g-rev">
         <h2 class="g-h2">Descubrí cómo vender más</h2>
-        <p class="g-baj">Cada conversación te muestra qué buscan tus clientes, qué productos se venden más y qué ficha completar para vender mejor.</p>
+        <p class="g-baj">Qué buscan tus clientes, qué se vende más y qué ficha completar, en un solo panel.</p>
       </div>
       <div class="g-tabs" role="tablist" aria-label="Secciones del panel">
         <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button type="button" role="tab" class="g-tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}">{{t.n}}</button></sc-for>
@@ -748,15 +748,11 @@ a{color:#0E4A62}a:hover{color:#072C3B}
               <div class="g-kpi ancho"><b>105 h</b><span>Horas ahorradas al equipo (estimadas)</span><small>1.266 consultas resueltas por el asesor × 5 min</small></div>
               <div class="g-kpi"><b>1.284</b><span>Consultas</span></div>
               <div class="g-kpi"><b>312</b><span>Agregados al carrito (asistidos)</span></div>
-              <div class="g-kpi"><b>18</b><span>Preguntas sin responder</span></div>
-              <div class="g-kpi"><b>27</b><span>Leads mayoristas</span></div>
-              <div class="g-kpi"><b>14</b><span>Alertas de stock pedidas</span></div>
-              <div class="g-kpi"><b>61</b><span>Fichas por completar</span></div>
+              <div class="g-kpi" style="grid-column:1/-1"><b>18</b><span>Preguntas sin responder</span></div>
             </div>
             <h4>Temas más consultados</h4>
-            <div class="g-barra"><div><span>Productos</span><span>54 %</span></div><i><b style="--v:1;"></b></i></div><div class="g-barra"><div><span>Envíos</span><span>18 %</span></div><i><b style="--v:.33;"></b></i></div><div class="g-barra"><div><span>Garantía</span><span>11 %</span></div><i><b style="--v:.2;"></b></i></div><div class="g-barra"><div><span>Mayoristas</span><span>9 %</span></div><i><b style="--v:.17;"></b></i></div><div class="g-barra"><div><span>Pagos</span><span>8 %</span></div><i><b style="--v:.15;"></b></i></div>
-            <h4>Productos más recomendados</h4>
-            <div class="g-pan-fila"><span>Cepillo secador alisador<small>Recomendado 86 veces</small></span><b>31 al carrito</b></div><div class="g-pan-fila"><span>Planchita de titanio<small>Recomendado 64 veces</small></span><b>22 al carrito</b></div><div class="g-pan-fila"><span>Buclera de 5 ondas<small>Recomendado 41 veces</small></span><b>12 al carrito</b></div></div></sc-if>
+            <div class="g-barra"><div><span>Productos</span><span>54 %</span></div><i><b style="--v:1;"></b></i></div><div class="g-barra"><div><span>Envíos</span><span>18 %</span></div><i><b style="--v:.33;"></b></i></div><div class="g-barra"><div><span>Garantía</span><span>11 %</span></div><i><b style="--v:.2;"></b></i></div>
+</div></sc-if>
       <sc-if value="{{tab1}}" hint-placeholder-val="{{ false }}"><div class="g-pan" role="tabpanel"><div class="g-pan-h"><b>Ventas asistidas</b><em>Últimos 30 días</em></div>
             <div class="g-kpis">
               <div class="g-kpi ancho"><b>$4.286.400</b><span>Ventas con ayuda del asesor</span><small>74 ventas en el período</small></div>
@@ -766,19 +762,18 @@ a{color:#0E4A62}a:hover{color:#072C3B}
             </div>
             <p class="g-pan-defs"><b>Directa:</b> compró algo que el asesor le mostró o le agregó al carrito. <b>Indirecta:</b> habló con el asesor y, dentro de los 7 días, compró otra cosa.</p>
             <h4>Últimas ventas</h4>
-            <div class="g-pan-fila"><span>Cepillo secador alisador<small>Hoy, 14:32</small><span class="g-tag">Directa</span></span><b>$48.900</b></div><div class="g-pan-fila"><span>Planchita de titanio<small>Hoy, 11:05</small><span class="g-tag">Directa</span></span><b>$69.800</b></div><div class="g-pan-fila"><span>Buclera de 5 ondas y protector térmico<small>Ayer, 21:47</small><span class="g-tag ind">Indirecta</span></span><b>$74.200</b></div><div class="g-pan-fila"><span>Cepillo secador alisador × 2<small>Ayer, 16:20</small><span class="g-tag">Directa</span></span><b>$97.800</b></div></div></sc-if>
+            <div class="g-pan-fila"><span>Cepillo secador alisador<small>Hoy, 14:32</small><span class="g-tag">Directa</span></span><b>$48.900</b></div><div class="g-pan-fila"><span>Planchita de titanio<small>Hoy, 11:05</small><span class="g-tag">Directa</span></span><b>$69.800</b></div></div></sc-if>
       <sc-if value="{{tab2}}" hint-placeholder-val="{{ false }}"><div class="g-pan" role="tabpanel"><div class="g-pan-h"><b>Contactos</b><em>Ejemplo</em></div>
             <h4>Mayoristas · 3 nuevos</h4>
-            <div class="g-pan-fila"><span class="g-ini">EN</span><span>Estudio Norte<small>Rosario</small></span><b>Nuevo</b></div><div class="g-pan-fila"><span class="g-ini">SB</span><span>Salón Brisa<small>Córdoba</small></span><b>Nuevo</b></div><div class="g-pan-fila"><span class="g-ini">AP</span><span>Aura Peluquería<small>Mendoza</small></span><b>Nuevo</b></div><div class="g-pan-fila"><span class="g-ini">LM</span><span>Lía Make Up<small>La Plata</small></span><b>Nuevo</b></div>
+            <div class="g-pan-fila"><span class="g-ini">EN</span><span>Estudio Norte<small>Rosario</small></span><b>Nuevo</b></div><div class="g-pan-fila"><span class="g-ini">SB</span><span>Salón Brisa<small>Córdoba</small></span><b>Nuevo</b></div>
             <h4>Avisos de stock · 2 nuevos</h4>
-            <div class="g-pan-fila"><span>Depiladora facial 6 en 1<small>Esperan que vuelva</small></span><b>Avisar</b></div><div class="g-pan-fila"><span>Planchita mini negra<small>Esperan que vuelva</small></span><b>Avisar</b></div><div class="g-pan-fila"><span>Secador plegable 1200 W<small>Esperan que vuelva</small></span><b>Avisar</b></div>
+            <div class="g-pan-fila"><span>Depiladora facial 6 en 1<small>Esperan que vuelva</small></span><b>Avisar</b></div><div class="g-pan-fila"><span>Planchita mini negra<small>Esperan que vuelva</small></span><b>Avisar</b></div>
             <p class="g-pan-defs">Ya sabés qué reponer primero y a quién avisarle.</p></div></sc-if>
       <sc-if value="{{tab3}}" hint-placeholder-val="{{ false }}"><div class="g-pan" role="tabpanel"><div class="g-pan-h"><b>Conocimiento</b><em>18 sin respuesta</em></div>
             <div class="g-preg-pend">
               <div><b>¿El cepillo secador trae difusor?</b><div class="g-ficha-c">No trae difusor. Viene con boquilla concentradora y funda térmica.</div><span>Guardar</span></div>
               <div><b>¿La planchita sirve para pelo rizado?</b><span>Responder</span></div>
               <div><b>¿La planchita mini viene en negro?</b><span>Responder</span></div>
-              <div><b>¿Hacen envíos a Tierra del Fuego?</b><span>Responder</span></div>
             </div></div></sc-if>
       <p class="g-pan-nota">Datos de ejemplo. Los tableros están en todos los planes. <a href="/version-prueba/planes/">Ver los planes</a></p>
     </section>
