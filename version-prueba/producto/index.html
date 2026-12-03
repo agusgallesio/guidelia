@@ -445,8 +445,22 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 .g-rub article:nth-child(1) h3,.g-rub article:nth-child(4) h3{color:#FFFFFF}
 .g-rub p{position:relative;flex:1;margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--mut)}
 .g-rub article:nth-child(1) p,.g-rub article:nth-child(4) p{color:#BFD6DF}
-.g-rub-q{position:relative;align-self:flex-start;margin-top:14px;padding:7px 11px;border-radius:14px 14px 14px 4px;background:#FFFFFF;color:var(--ink);font-size:12.5px;font-weight:600;line-height:1.3;box-shadow:0 6px 14px -8px rgba(7,44,59,.35);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.g-rub article:nth-child(1) .g-rub-q,.g-rub article:nth-child(4) .g-rub-q{background:rgba(255,255,255,.14);color:#FFFFFF;border:1px solid rgba(255,255,255,.18);box-shadow:none}
+.g-rub-q{position:relative;display:grid;justify-items:start;align-items:start;margin-top:14px;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.g-rub-q > span{grid-area:1/1;padding:7px 11px;border-radius:14px 14px 14px 4px;background:#FFFFFF;color:var(--ink);font-size:12.5px;font-weight:600;line-height:1.3;box-shadow:0 6px 14px -8px rgba(7,44,59,.35);opacity:0;animation:gRubQ 9s var(--ease) infinite both}
+.g-rub-q > span:first-child{opacity:1}
+.g-rub-q > span:nth-child(2){animation-delay:3s}
+.g-rub-q > span:nth-child(3){animation-delay:6s}
+.g-rub article:nth-child(2) .g-rub-q > span{animation-delay:.8s}
+.g-rub article:nth-child(2) .g-rub-q > span:nth-child(2){animation-delay:3.8s}
+.g-rub article:nth-child(2) .g-rub-q > span:nth-child(3){animation-delay:6.8s}
+.g-rub article:nth-child(3) .g-rub-q > span{animation-delay:1.6s}
+.g-rub article:nth-child(3) .g-rub-q > span:nth-child(2){animation-delay:4.6s}
+.g-rub article:nth-child(3) .g-rub-q > span:nth-child(3){animation-delay:7.6s}
+.g-rub article:nth-child(4) .g-rub-q > span{animation-delay:2.4s}
+.g-rub article:nth-child(4) .g-rub-q > span:nth-child(2){animation-delay:5.4s}
+.g-rub article:nth-child(4) .g-rub-q > span:nth-child(3){animation-delay:8.4s}
+@keyframes gRubQ{0%{opacity:0;transform:translateY(6px)}4%,30%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(-6px)}}
+.g-rub article:nth-child(1) .g-rub-q > span,.g-rub article:nth-child(4) .g-rub-q > span{background:rgba(255,255,255,.14);color:#FFFFFF;border:1px solid rgba(255,255,255,.18);box-shadow:none}
 .g-anim .g-rub:not(.vis) .g-rub-q{opacity:0;transform:translateY(8px)}
 .g-rub article:nth-child(1) .g-rub-q{transition-delay:.35s}
 .g-rub article:nth-child(2) .g-rub-q{transition-delay:.55s}
@@ -464,6 +478,7 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 .g-teaser p{margin:10px 0 0;font-size:15.5px;line-height:1.55;color:#C9DDE5}
 .g-teaser span{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:600}
 .g-teaser span svg{width:18px;height:18px}
+.g-si-din{font-style:normal;background:linear-gradient(100deg,#8FDDF5 0%,#FFFFFF 25%,#8FDDF5 50%,#2F9FD0 75%,#8FDDF5 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gSiBrillo 6s ease-in-out infinite}
 
 /* Shopping Intelligence: el círculo */
 .g-ciclo{position:relative;width:280px;height:280px;margin:40px auto 0}
@@ -712,7 +727,7 @@ a{color:#0E4A62}a:hover{color:#072C3B}
       <div class="g-in g-cta"><a class="g-btn g-btn--rojo" href="#demo">Probalo en tu tienda</a></div>
     </section>
 
-    <section class="g-sec g-sec--pegado" id="como-funciona">
+    <section class="g-sec" id="como-funciona">
       <div class="g-in g-centro g-rev">
         <h2 class="g-h2">Vos elegís cómo habla. Nosotros hacemos el resto</h2>
         <p class="g-baj">Conectamos tu catálogo, probamos el asesor con preguntas reales de tu rubro y recién ahí lo publicamos.</p>
@@ -803,10 +818,10 @@ a{color:#0E4A62}a:hover{color:#072C3B}
           <p class="g-baj">Medidas, materiales, compatibilidad, tipo de piel, edades: respondido con los datos de tu catálogo.</p>
         </div>
         <div class="g-rub g-rev">
-          <article><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"></path><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"></path></svg></i><h3>Belleza y cuidado personal</h3><p>Tipo de piel y de pelo, potencias y temperaturas exactas.</p><span class="g-rub-q">¿Sirve para piel sensible?</span></article>
-          <article><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Zm12 2h1.5a2.5 2.5 0 0 1 0 5H15.6"></path><path d="M8 3.5c0 1.4 1 1.4 1 2.8M12 3.5c0 1.4 1 1.4 1 2.8"></path></svg></i><h3>Bazar</h3><p>Medidas, capacidades y materiales al instante.</p><span class="g-rub-q">¿Va al lavavajillas?</span></article>
-          <article><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 11V8a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v3"></path><path d="M3 13.5a2 2 0 0 1 4 0V15h10v-1.5a2 2 0 0 1 4 0V18H3v-4.5ZM5.5 18v2M18.5 18v2"></path></svg></i><h3>Muebles y deco</h3><p>Medidas, materiales y tiempos de entrega claros.</p><span class="g-rub-q">¿Entra en 1,60 m?</span></article>
-          <article><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="12.5" width="8" height="8" rx="1.8"></rect><rect x="13" y="12.5" width="8" height="8" rx="1.8"></rect><rect x="8" y="3.5" width="8" height="8" rx="1.8"></rect></svg></i><h3>Jugueterías</h3><p>Edad recomendada, pilas y piezas, y regalos por edad.</p><span class="g-rub-q">¿Desde qué edad es?</span></article>
+          <article><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"></path><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"></path></svg></i><h3>Belleza y cuidado personal</h3><p>Tipo de piel y de pelo, potencias y temperaturas exactas.</p><div class="g-rub-q"><span>¿Sirve para piel sensible?</span><span>¿Cuál conviene para pelo rizado?</span><span>¿Qué potencia tiene?</span></div></article>
+          <article><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Zm12 2h1.5a2.5 2.5 0 0 1 0 5H15.6"></path><path d="M8 3.5c0 1.4 1 1.4 1 2.8M12 3.5c0 1.4 1 1.4 1 2.8"></path></svg></i><h3>Bazar</h3><p>Medidas, capacidades y materiales al instante.</p><div class="g-rub-q"><span>¿Va al lavavajillas?</span><span>¿Sirve para inducción?</span><span>¿Cuántos litros tiene?</span></div></article>
+          <article><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 11V8a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v3"></path><path d="M3 13.5a2 2 0 0 1 4 0V15h10v-1.5a2 2 0 0 1 4 0V18H3v-4.5ZM5.5 18v2M18.5 18v2"></path></svg></i><h3>Muebles y deco</h3><p>Medidas, materiales y tiempos de entrega claros.</p><div class="g-rub-q"><span>¿Entra en 1,60 m?</span><span>¿De qué madera es?</span><span>¿Cuánto tarda en llegar?</span></div></article>
+          <article><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="12.5" width="8" height="8" rx="1.8"></rect><rect x="13" y="12.5" width="8" height="8" rx="1.8"></rect><rect x="8" y="3.5" width="8" height="8" rx="1.8"></rect></svg></i><h3>Jugueterías</h3><p>Edad recomendada, pilas y piezas, y regalos por edad.</p><div class="g-rub-q"><span>¿Desde qué edad es?</span><span>¿Lleva pilas?</span><span>¿Tiene piezas chicas?</span></div></article>
         </div>
       </div>
     </section>
@@ -828,7 +843,7 @@ a{color:#0E4A62}a:hover{color:#072C3B}
       <a class="g-teaser g-rev" href="/version-prueba/shopping-intelligence/">
         <h2>Lo que el asesor aprende vuelve a tu tienda</h2>
         <p>Qué preguntan, qué piden y qué no encuentran, ordenado en tus tableros con lo que conviene mejorar primero.</p>
-        <span>Conocé Shopping Intelligence<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+        <span>Conocé<em class="g-si-din">Shopping Intelligence</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
       </a>
     </section>
 
