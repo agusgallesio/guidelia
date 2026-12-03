@@ -1,14 +1,14 @@
-// /version-prueba/*  -> en el celular, la versión nueva (las páginas de /version-prueba/);
-// en la compu, la web actual (las mismas páginas de la raíz), sin cambiar la dirección.
+// /version-prueba/*  -> en el celular, la versión nueva de celular (las páginas de /version-prueba/);
+// en la compu, la versión nueva de compu (las páginas de /version-prueba/pc/), sin cambiar la dirección.
 // Para probar a mano: ?ver=pc o ?ver=movil.
 
 const PAGINAS = {
-  "/version-prueba/": "/",
-  "/version-prueba/producto/": "/producto/",
-  "/version-prueba/shopping-intelligence/": "/shopping-intelligence/",
-  "/version-prueba/planes/": "/planes/",
-  "/version-prueba/calculadora/": "/calculadora/",
-  "/version-prueba/blog/": "/blog/",
+  "/version-prueba/": "/version-prueba/pc/",
+  "/version-prueba/producto/": "/version-prueba/pc/producto/",
+  "/version-prueba/shopping-intelligence/": "/version-prueba/pc/shopping-intelligence/",
+  "/version-prueba/planes/": "/version-prueba/pc/planes/",
+  "/version-prueba/calculadora/": "/version-prueba/pc/calculadora/",
+  "/version-prueba/blog/": "/version-prueba/pc/blog/",
 };
 
 const CELULAR = /Mobi|iPhone|iPod|Android|IEMobile|Opera Mini|BlackBerry/i;
