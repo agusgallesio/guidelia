@@ -3,7 +3,8 @@ import { json, error, leerJson, origenValido, telefonoValido, emailValido, limpi
 
 const DESTINO_POR_DEFECTO = "agustin@guidelia.com.ar";
 
-const VISITAS = ["Menos de 5.000", "De 5.000 a 10.000", "De 10.000 a 30.000", "Más de 30.000"];
+// Los dos últimos quedan por los pedidos que lleguen desde páginas viejas en caché.
+const VISITAS = ["Menos de 5.000", "De 5.000 a 10.000", "De 10.000 a 50.000", "Más de 50.000", "De 10.000 a 30.000", "Más de 30.000"];
 const PLATAFORMAS = ["WooCommerce", "Tiendanube", "Shopify", "VTEX", "PrestaShop", "Magento", "Otra"];
 
 export async function onRequestPost({ request, env, waitUntil }) {

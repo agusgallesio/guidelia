@@ -2,11 +2,27 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Calculá cuántas ventas extra y cuántas horas de tu equipo puede sumar un asesor de compras con IA en tu tienda online, con tus propios números.">
-<title>Calculadora de ventas extra con IA | Guidelia</title>
+<meta name="description" content="Shopping Intelligence convierte cada conversación del asesor con tus compradores en ventas, en información y en un catálogo más completo.">
+<title>Shopping Intelligence: lo que aprende tu tienda | Guidelia</title>
+<link rel="canonical" href="/shopping-intelligence/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guidelia">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://guidelia.com.ar/shopping-intelligence/">
+<meta property="og:title" content="Shopping Intelligence: lo que aprende tu tienda | Guidelia">
+<meta property="og:description" content="Shopping Intelligence convierte cada conversación del asesor con tus compradores en ventas, en información y en un catálogo más completo.">
+<meta property="og:image" content="https://guidelia.com.ar/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KWTVCMB7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Necesito el asesor para usar Shopping Intelligence?","acceptedAnswer":{"@type":"Answer","text":"Sí. La información sale de las conversaciones del asesor con tus compradores: sin asesor no hay círculo."}},{"@type":"Question","name":"¿En qué plan están los tableros?","acceptedAnswer":{"@type":"Answer","text":"En todos. Los tres planes (Esencial, Crecimiento y A medida) incluyen los tableros, los reportes con IA, potenciar productos y el enriquecimiento de catálogo. Solo cambia cuántas conversaciones atiende el asesor por mes."}},{"@type":"Question","name":"¿Los datos del panel son de mi tienda?","acceptedAnswer":{"@type":"Answer","text":"Sí, salen de las conversaciones de tu tienda. Los números que ves en esta página son de ejemplo."}},{"@type":"Question","name":"¿Cómo se miden las ventas asistidas?","acceptedAnswer":{"@type":"Answer","text":"Mostramos por separado las ventas directas (el producto que recomendó el asesor aparece en la orden) y las indirectas (la persona habló con el asesor antes de comprar, dentro de unos 7 días). Solo contamos órdenes pagadas. Es una medición de asociación, no una prueba de causa: por eso en el piloto comparamos también con y sin conversación."}}]}</script>
 <script src="/support.js"></script>
 </head>
 <body>
@@ -440,17 +456,36 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 .g-teaser span svg{width:18px;height:18px}
 
 /* Shopping Intelligence: el círculo */
-.g-ciclo{position:relative;width:280px;height:280px;margin:40px auto 0}
-.g-aro{position:absolute;inset:0;width:100%;height:100%}
-.g-giro{transform-origin:140px 140px;animation:gGira 12s linear infinite}
+.g-ciclo{position:relative;width:300px;height:300px;margin:36px auto 0}
+.g-ciclo::before{content:"";position:absolute;inset:40px;border-radius:50%;background:radial-gradient(circle,rgba(143,221,245,.22) 0%,rgba(143,221,245,.06) 45%,rgba(143,221,245,0) 70%);filter:blur(6px)}
+.g-aro{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.g-giro{transform-origin:150px 150px;animation:gGira 12s linear infinite}
 @keyframes gGira{to{transform:rotate(360deg)}}
-.g-nodo{position:absolute;width:104px;text-align:center;font-size:13px;font-weight:600;line-height:1.25;color:#DCECF2;transform:translate(-50%,-24px)}
-.g-nodo i{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 6px;border-radius:50%;background:#FFFFFF;color:var(--pet);box-shadow:0 10px 24px rgba(0,0,0,.3)}
-.g-nodo i svg{width:22px;height:22px}
-.g-ciclo-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120px;text-align:center;font-family:'DM Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#8FB0BD}
+/* Nodos: anillo de vidrio, ícono en círculo, número y etiqueta en píldora */
+.g-nodo{position:absolute;width:120px;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-36px)}
+.g-nodo-a{position:relative;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 18px 40px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+.g-nodo-a i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#FFFFFF,#E3F3F9);color:var(--pet);box-shadow:0 6px 16px rgba(4,20,27,.35)}
+.g-nodo-a i svg{width:24px;height:24px}
+.g-nodo-a b{position:absolute;top:-2px;right:-2px;width:24px;height:24px;border-radius:50%;background:#061A23;border:1px solid rgba(255,255,255,.3);color:#FFFFFF;font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.g-nodo > span{margin-top:9px;padding:5px 12px;border-radius:999px;background:rgba(6,26,35,.65);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:13px;font-weight:600;line-height:1.2;color:#FFFFFF;white-space:nowrap}
+/* El nombre del paso 1 va arriba del círculo, así no se pisa con el centro */
+.g-nodo.n1 > span:last-child{position:absolute;bottom:100%;left:50%;margin:0 0 8px;transform:translateX(-50%)}
+/* Cada nodo se enciende en rojo cuando el arco que gira pasa por él (vuelta de 12 s) */
+.g-nodo-a i{animation:gNodo 12s linear infinite}
+.g-nodo-a{animation:gHalo 12s linear infinite}
+.g-nodo.n1 .g-nodo-a,.g-nodo.n1 .g-nodo-a i{animation-delay:-2.3s}
+.g-nodo.n2 .g-nodo-a,.g-nodo.n2 .g-nodo-a i{animation-delay:-10.3s}
+.g-nodo.n3 .g-nodo-a,.g-nodo.n3 .g-nodo-a i{animation-delay:-6.3s}
+@keyframes gNodo{0%,26%,100%{background:linear-gradient(160deg,#FFFFFF,#E3F3F9);color:#0E4A62}3%,18%{background:linear-gradient(160deg,#FF5A5D,#D42A2D);color:#FFFFFF}}
+@keyframes gHalo{0%,26%,100%{box-shadow:0 18px 40px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25),0 0 0 0 rgba(242,56,59,0)}3%,18%{box-shadow:0 18px 40px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25),0 0 0 8px rgba(242,56,59,.16),0 0 34px 4px rgba(242,56,59,.35)}}
+.g-ciclo-ch{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-30px 0 0 -15px;color:#8FDDF5;filter:drop-shadow(0 0 10px rgba(143,221,245,.7));animation:gLate 3s ease-in-out infinite}
+.g-ciclo-ch svg{width:100%;height:100%}
+@keyframes gLate{0%,100%{transform:scale(.9);opacity:.8}50%{transform:scale(1.08);opacity:1}}
+.g-ciclo-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin-top:20px;width:110px;text-align:center;font-size:16px;line-height:1.25;font-weight:600;letter-spacing:-.01em;color:#FFFFFF;background:linear-gradient(100deg,#FFFFFF 0%,#FFFFFF 35%,#8FDDF5 50%,#FFFFFF 65%,#FFFFFF 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:gCicloTxt 6s ease-in-out infinite}
+@keyframes gCicloTxt{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 .g-pil{margin-top:28px;display:grid;gap:10px;padding:0 20px}
 .g-pil article{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding:18px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
-.g-pil b.n{width:36px;height:36px;border-radius:50%;background:#8FDDF5;color:#061A23;display:grid;place-items:center;font-size:14px;font-weight:700}
+.g-pil b.n{width:36px;height:36px;border-radius:50%;background:var(--rojo);color:#FFFFFF;box-shadow:0 6px 16px rgba(242,56,59,.35);display:grid;place-items:center;font-size:14px;font-weight:700}
 .g-pil h3{margin:0;font-size:17px;line-height:1.3;font-weight:700}
 .g-pil p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:#BFD6DF}
 .g-acc{margin-top:24px;display:grid;gap:10px}
@@ -464,6 +499,17 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 .g-chk li svg{flex:none;width:18px;height:18px;margin-top:3px;color:#1F9D62}
 .g-chk b{display:block;font-weight:600}
 .g-chk span{color:var(--mut)}
+.g-sug{margin-top:26px;padding:16px;border-radius:24px;background:#FFFFFF;box-shadow:0 20px 44px -26px rgba(7,44,59,.4)}
+.g-sug .g-mk-t em{background:var(--gris)}
+.g-sug-f{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--linea)}
+.g-sug-f:last-child{border-bottom:0;padding-bottom:4px}
+.g-sug-f > i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--gris);color:var(--pet);display:grid;place-items:center}
+.g-sug-f > i svg{width:19px;height:19px}
+.g-sug-f > span{flex:1;min-width:0}
+.g-sug-f b{display:block;font-size:16px;line-height:1.3;font-weight:700}
+.g-sug-f small{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:var(--mut)}
+.g-sug-f em{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:999px;background:#E3F4EB;color:#146B43;font-style:normal;font-size:11.5px;font-weight:600}
+.g-sug-f > svg{flex:none;width:18px;height:18px;color:#9FB6BF}
 
 /* El panel */
 .g-tabs{display:flex;gap:8px;margin:26px 0 0;padding:0 20px 4px;overflow-x:auto;scrollbar-width:none}
@@ -587,7 +633,7 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 <div class="g g-sin-anim" id="g-raiz">
   <header class="g-bar" id="g-bar">
    <div class="g-bar-in">
-    <a href="/version-prueba/" aria-label="Guidelia, inicio"><img src="/img/logo-guidelia-sobre-oscuro.svg" alt="Guidelia"></a>
+    <a href="/" aria-label="Guidelia, inicio"><img src="/img/logo-guidelia-sobre-oscuro.svg" alt="Guidelia"></a>
     <a class="g-bar-btn" href="#demo">Probalo en tu tienda</a>
     <button type="button" class="g-menu-btn" aria-expanded="{{menuExp}}" aria-label="{{menuLabel}}" onClick="{{menuToggle}}">
       <sc-if value="{{menuNo}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if>
@@ -597,86 +643,182 @@ a{color:#0E4A62}a:hover{color:#072C3B}
   </header>
   <sc-if value="{{menuAbierto}}" hint-placeholder-val="{{ false }}">
     <nav class="g-menu" aria-label="Menú del sitio">
-      <a href="/version-prueba/producto/" onClick="{{menuCerrar}}">Producto<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
-      <a href="/version-prueba/shopping-intelligence/" onClick="{{menuCerrar}}">Shopping Intelligence<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
-      <a href="/version-prueba/planes/" onClick="{{menuCerrar}}">Planes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
-      <a href="/version-prueba/calculadora/" aria-current="page" onClick="{{menuCerrar}}">Calculadora<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
-      <a href="/version-prueba/blog/" onClick="{{menuCerrar}}">Blog<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+      <a href="/producto/" onClick="{{menuCerrar}}">Producto<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+      <a href="/shopping-intelligence/" aria-current="page" onClick="{{menuCerrar}}">Shopping Intelligence<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+      <a href="/planes/" onClick="{{menuCerrar}}">Planes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+      <a href="/blog/" onClick="{{menuCerrar}}">Blog<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
       <a class="g-btn g-btn--rojo" href="#demo" onClick="{{menuCerrar}}">Probalo en tu tienda</a>
     </nav>
   </sc-if>
 
   <main>
-    <section class="g-hero g-hero--pag" id="inicio" style="padding-bottom:44px">
+    <section class="g-hero g-hero--pag" id="inicio">
       <div class="g-in g-centro">
-        <h1 class="g-h1">Calculá cuánto suma el asesor <span>a tu tienda</span></h1>
-        <p class="g-baj">Poné los números de tu tienda y mirá el resultado estimado.</p>
-        <div class="g-seg g-seg--osc" role="tablist" aria-label="Qué querés calcular" style="margin-top:28px">
-          <button type="button" role="tab" aria-selected="{{selVentas}}" aria-controls="calc-ventas" onClick="{{irVentas}}">Ventas extra</button>
-          <button type="button" role="tab" aria-selected="{{selHoras}}" aria-controls="calc-horas" onClick="{{irHoras}}">Horas del equipo</button>
-        </div>
+        <h1 class="g-h1">Te presentamos <span class="g-sibig">Shopping Intelligence</span></h1>
+        <p class="g-baj">Cada conversación con tus compradores se convierte en ventas y en una tienda que mejora cada mes.</p>
+      </div>
+      <div class="g-ciclo" aria-hidden="true">
+        <svg class="g-aro" viewBox="0 0 300 300" fill="none">
+          <defs>
+            <linearGradient id="g-aro-g" x1="0" y1="0" x2="300" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#8FDDF5" stop-opacity=".55"></stop><stop offset=".5" stop-color="#4FB8E0" stop-opacity=".2"></stop><stop offset="1" stop-color="#8FDDF5" stop-opacity=".55"></stop></linearGradient>
+            <linearGradient id="g-arco" x1="150.0" y1="46.0" x2="240.1" y2="98.0" gradientUnits="userSpaceOnUse"><stop stop-color="#8FDDF5" stop-opacity="0"></stop><stop offset=".7" stop-color="#8FDDF5"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+            <filter id="g-brillo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
+          </defs>
+          <circle cx="150" cy="150" r="128" stroke="rgba(255,255,255,.06)" stroke-width="1"></circle>
+          <circle cx="150" cy="150" r="104" stroke="url(#g-aro-g)" stroke-width="1.5"></circle>
+          <circle cx="150" cy="150" r="78" stroke="rgba(255,255,255,.1)" stroke-width="1" stroke-dasharray="2 6"></circle>
+          <path d="M-4 -5L3 0L-4 5" transform="translate(240.1 98.0) rotate(60)" stroke="#8FDDF5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"></path><path d="M-4 -5L3 0L-4 5" transform="translate(150.0 254.0) rotate(180)" stroke="#8FDDF5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"></path><path d="M-4 -5L3 0L-4 5" transform="translate(59.9 98.0) rotate(300)" stroke="#8FDDF5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"></path>
+          <g class="g-giro">
+            <path d="M150.0 46.0A104 104 0 0 1 240.1 98.0" stroke="#8FDDF5" stroke-width="6" stroke-linecap="round" opacity=".45" filter="url(#g-brillo)"></path>
+            <path d="M150.0 46.0A104 104 0 0 1 240.1 98.0" stroke="url(#g-arco)" stroke-width="3" stroke-linecap="round"></path>
+            <circle cx="240.1" cy="98.0" r="9" fill="#8FDDF5" opacity=".35" filter="url(#g-brillo)"></circle>
+            <circle cx="240.1" cy="98.0" r="4.5" fill="#FFFFFF"></circle>
+          </g>
+        </svg>
+        <div class="g-nodo n1" style="left:50.0%;top:15.3%"><span class="g-nodo-a"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></i><b>1</b></span><span>Asesor</span></div>
+        <div class="g-nodo n2" style="left:80.0%;top:67.3%"><span class="g-nodo-a"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></i><b>2</b></span><span>Información</span></div>
+        <div class="g-nodo n3" style="left:20.0%;top:67.3%"><span class="g-nodo-a"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5.5-5.5 3.5 3.5L20 8"></path><path d="M14.5 8H20v5.5"></path></svg></i><b>3</b></span><span>Mejora</span></div>
+        <span class="g-ciclo-ch"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 6.2 4.9 10.6 12 12-7.1 1.4-11.1 5.8-12 12-.9-6.2-4.9-10.6-12-12C7.1 10.6 11.1 6.2 12 0Z"></path></svg></span>
+        <div class="g-ciclo-c">Cada vuelta<br>vende mejor</div>
+      </div>
+      <div class="g-pil">
+        <article class="g-rev"><b class="n">1</b><div><h3>Un asesor en tu tienda</h3><p>Atiende a cada comprador al lado del producto, recomienda con tu catálogo real y lo lleva al carrito, a cualquier hora.</p></div></article>
+        <article class="g-rev"><b class="n">2</b><div><h3>Información sobre cada conversación</h3><p>Qué preguntan, qué buscan y qué no encuentran, en tu panel. Sabés qué reponer y qué corregir primero.</p></div></article>
+        <article class="g-rev"><b class="n">3</b><div><h3>Una experiencia de compra más optimizada</h3><p>Cada pregunta sin respuesta, cada duda y cada abandono marcan qué mejorar. Lo corregís y la próxima compra es más simple.</p></div></article>
       </div>
     </section>
 
-    <sc-if value="{{enVentas}}" hint-placeholder-val="{{ true }}">
-    <section class="g-sec" id="calc-ventas" role="tabpanel" style="padding-top:8px">
-      <div class="g-in">
-        <div class="g-calc">
-          <h3>Tu tienda online</h3>
-          <div class="g-campo"><label for="g-ses">Sesiones mensuales</label><div class="g-campo-u"><input id="g-ses" type="number" inputmode="numeric" min="0" step="500" value="{{ses}}" onChange="{{cSes}}"></div></div>
-          <div class="g-campo"><label for="g-conv">Tasa de conversión actual</label><div class="g-campo-u"><input id="g-conv" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="{{conv}}" onChange="{{cConv}}"><span>%</span></div></div>
-          <div class="g-campo"><label for="g-ticket">Valor medio del pedido</label><div class="g-campo-u pre"><input id="g-ticket" type="number" inputmode="numeric" min="0" step="1" value="{{ticket}}" onChange="{{cTicket}}"><span>US$</span></div></div>
-          <div class="g-mejora"><b>+10 %</b><div><strong>Mejora promedio estimada con el asesor</strong><span>Se aplica sobre tu tasa de conversión. Es una estimación prudente y se confirma en el piloto de 60 días con tus ventas reales.</span></div></div>
+    <section class="g-cap-sec" id="ejemplo">
+      <div class="g-in g-centro g-rev">
+        <h2 class="g-h2">Así gira el círculo con una sola pregunta</h2>
+        <p class="g-baj">Una duda que hoy se pierde se convierte en un dato, el dato en una mejora y la mejora en una venta.</p>
+      </div>
+      <div class="g-pild-w">
+        <div class="g-pild g-pild--4" aria-label="Pasos">
+          <i class="g-pild-ind" id="g-pild-ind" aria-hidden="true"></i>
+          <button type="button" class="on" onClick="{{irCap0}}">Pregunta</button>
+          <button type="button" onClick="{{irCap1}}">Panel</button>
+          <button type="button" onClick="{{irCap2}}">Completás</button>
+          <button type="button" onClick="{{irCap3}}">Vende</button>
         </div>
-        <div class="g-res" aria-live="polite">
-          <h3>Resultados estimados</h3>
-          <sc-if value="{{vacio}}" hint-placeholder-val="{{ false }}"><p class="g-vacio">Completá las sesiones, la conversión y el valor del pedido para ver el resultado.</p></sc-if>
-          <sc-if value="{{hay}}" hint-placeholder-val="{{ true }}">
-            <div class="g-res-g">+{{incMes}}<small>en ventas extra por mes</small></div>
-            <div class="g-res-f">
-              <div><span>Tu conversión pasaría de</span><b>{{convDe}} % a {{convA}} %</b></div>
-              <div><span>Ventas extra por año</span><b>+{{incAnio}}</b></div>
-              <div><span>Conversaciones estimadas</span><b>{{conversaciones}}<small>por mes</small></b></div>
-              <div><span>Inversión</span><b>Según tu tráfico<small>la definimos juntos en la demo</small></b></div>
+      </div>
+
+      <article class="g-cap g-rev" id="cap-0">
+        <span class="g-cap-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span>
+        <h3>Tus clientes preguntan</h3>
+        <p>El asesor no inventa: si el dato no está en tu ficha, lo dice y deriva.</p>
+        <div class="g-mock" aria-hidden="true"><div class="g-mk-b c">¿El cepillo secador trae difusor?</div><div class="g-mk-b a">Ese dato no lo tengo confirmado. Le paso tu consulta al equipo de la tienda para que te respondan.</div></div>
+      </article>
+
+      <article class="g-cap g-rev" id="cap-1">
+        <span class="g-cap-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span>
+        <h3>Aparece en tu panel</h3>
+        <p>Ves qué se pregunta, cuántas veces y qué conviene resolver primero.</p>
+        <div class="g-mock" aria-hidden="true"><div class="g-mk-t">Preguntas sin respuesta<em>Esta semana</em></div><div class="g-barra sin"><div><span>¿Trae difusor?</span><span>7</span></div><i><b style="--v:1;"></b></i></div><div class="g-barra sin"><div><span>¿Sirve para pelo rizado?</span><span>5</span></div><i><b style="--v:.72;"></b></i></div><div class="g-barra sin"><div><span>¿La planchita mini viene en negro?</span><span>3</span></div><i><b style="--v:.45;"></b></i></div></div>
+      </article>
+
+      <article class="g-cap g-rev" id="cap-2">
+        <span class="g-cap-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg></span>
+        <h3>Vos decidís y lo completás</h3>
+        <p>Se guarda como una nota y el asesor la usa al instante.</p>
+        <div class="g-mock" aria-hidden="true"><div class="g-ficha"><small>Cepillo secador alisador · ¿Trae difusor?</small><div class="g-ficha-c">No trae difusor. Viene con boquilla concentradora y funda térmica.</div><div class="g-ficha-g"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>El asesor ya lo responde</span><b>Guardar</b></div></div></div>
+      </article>
+
+      <article class="g-cap g-rev" id="cap-3">
+        <span class="g-cap-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="17" cy="20" r="1.4"></circle><path d="M3 4h2.5l2.2 11h10.1l2-8H6.6"></path></svg></span>
+        <h3>La próxima compra es más simple</h3>
+        <p>Una pregunta sin respuesta de esta semana aparece resuelta la próxima.</p>
+        <div class="g-mock" aria-hidden="true"><div class="g-mk-b c">¿Trae difusor?</div><div class="g-mk-b a">No trae difusor. Viene con <b>boquilla concentradora</b> y funda térmica.</div><div class="g-mk-prod"><span><img src="/img/p492.webp" alt=""></span><span><b>Cepillo secador alisador</b><em>$48.900</em></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Agregado</i></div></div>
+      </article>
+
+    </section>
+
+    <section class="g-sec g-sec--gris" id="acciones">
+      <div class="g-in">
+        <div class="g-centro g-rev">
+          <h2 class="g-h2">Y te dice qué hacer para vender más</h2>
+          <p class="g-baj">Acciones concretas, ordenadas por impacto. Vos decidís cuáles aplicar.</p>
+        </div>
+        <div class="g-sug g-rev" aria-label="Ejemplo de acciones sugeridas en el panel">
+          <div class="g-mk-t">Acciones sugeridas</div>
+            <div class="g-sug-f"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></i><span><b>Mejorar respuestas</b><small>Sumá si el cepillo trae difusor · 7 consultas</small><em>Alto impacto</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></div>
+            <div class="g-sug-f"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg></i><span><b>Potenciar productos</b><small>Recomendá primero la planchita de titanio</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></div>
+            <div class="g-sug-f"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5.5-5.5 3.5 3.5L20 8"></path><path d="M14.5 8H20v5.5"></path></svg></i><span><b>Ordenar tu tienda</b><small>Secadores arriba: es lo más buscado</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></div>
+        </div>
+        <p class="g-nota-c g-rev">Cada acción te muestra de qué conversaciones sale.</p>
+      </div>
+    </section>
+
+    <section class="g-osc" id="panel">
+      <div class="g-in g-centro g-rev">
+        <h2 class="g-h2">Descubrí cómo vender más</h2>
+        <p class="g-baj">Qué buscan tus clientes, qué se vende más y qué ficha completar, en un solo panel.</p>
+      </div>
+      <div class="g-tabs" role="tablist" aria-label="Secciones del panel">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button type="button" role="tab" class="g-tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}">{{t.n}}</button></sc-for>
+      </div>
+      <sc-if value="{{tab0}}" hint-placeholder-val="{{ true }}"><div class="g-pan" role="tabpanel"><div class="g-pan-h"><b>Resumen</b><em>Últimos 30 días</em></div>
+            <div class="g-kpis">
+              <div class="g-kpi ancho"><b>105 h</b><span>Horas ahorradas al equipo (estimadas)</span><small>1.266 consultas resueltas por el asesor × 5 min</small></div>
+              <div class="g-kpi"><b>1.284</b><span>Consultas</span></div>
+              <div class="g-kpi"><b>312</b><span>Agregados al carrito (asistidos)</span></div>
+              <div class="g-kpi" style="grid-column:1/-1"><b>18</b><span>Preguntas sin responder</span></div>
             </div>
-            <p>Son ingresos, no ganancia: no descuentan el costo de tus productos ni tus gastos.</p>
-          </sc-if>
-          <a class="g-btn g-btn--blanco" href="#demo">Probalo en tu tienda</a>
-        </div>
-      </div>
+            <h4>Temas más consultados</h4>
+            <div class="g-barra"><div><span>Productos</span><span>54 %</span></div><i><b style="--v:1;"></b></i></div><div class="g-barra"><div><span>Envíos</span><span>18 %</span></div><i><b style="--v:.33;"></b></i></div><div class="g-barra"><div><span>Garantía</span><span>11 %</span></div><i><b style="--v:.2;"></b></i></div>
+</div></sc-if>
+      <sc-if value="{{tab1}}" hint-placeholder-val="{{ false }}"><div class="g-pan" role="tabpanel"><div class="g-pan-h"><b>Ventas asistidas</b><em>Últimos 30 días</em></div>
+            <div class="g-kpis">
+              <div class="g-kpi ancho"><b>$4.286.400</b><span>Ventas con ayuda del asesor</span><small>74 ventas en el período</small></div>
+              <div class="g-kpi"><b>51</b><span>Directas</span><small>$3.012.700</small></div>
+              <div class="g-kpi"><b>23</b><span>Indirectas</span><small>$1.273.700</small></div>
+              <div class="g-kpi" style="grid-column:1/-1"><b>18%</b><span>De todas tus ventas</span></div>
+            </div>
+            <p class="g-pan-defs"><b>Directa:</b> compró algo que el asesor le mostró o le agregó al carrito. <b>Indirecta:</b> habló con el asesor y, dentro de los 7 días, compró otra cosa.</p>
+            <h4>Últimas ventas</h4>
+            <div class="g-pan-fila"><span>Cepillo secador alisador<small>Hoy, 14:32</small><span class="g-tag">Directa</span></span><b>$48.900</b></div><div class="g-pan-fila"><span>Planchita de titanio<small>Hoy, 11:05</small><span class="g-tag">Directa</span></span><b>$69.800</b></div></div></sc-if>
+      <sc-if value="{{tab2}}" hint-placeholder-val="{{ false }}"><div class="g-pan" role="tabpanel"><div class="g-pan-h"><b>Contactos</b><em>Ejemplo</em></div>
+            <h4>Mayoristas · 3 nuevos</h4>
+            <div class="g-pan-fila"><span class="g-ini">EN</span><span>Estudio Norte<small>Rosario</small></span><b>Nuevo</b></div><div class="g-pan-fila"><span class="g-ini">SB</span><span>Salón Brisa<small>Córdoba</small></span><b>Nuevo</b></div>
+            <h4>Avisos de stock · 2 nuevos</h4>
+            <div class="g-pan-fila"><span>Depiladora facial 6 en 1<small>Esperan que vuelva</small></span><b>Avisar</b></div><div class="g-pan-fila"><span>Planchita mini negra<small>Esperan que vuelva</small></span><b>Avisar</b></div>
+            <p class="g-pan-defs">Ya sabés qué reponer primero y a quién avisarle.</p></div></sc-if>
+      <sc-if value="{{tab3}}" hint-placeholder-val="{{ false }}"><div class="g-pan" role="tabpanel"><div class="g-pan-h"><b>Conocimiento</b><em>18 sin respuesta</em></div>
+            <div class="g-preg-pend">
+              <div><b>¿El cepillo secador trae difusor?</b><div class="g-ficha-c">No trae difusor. Viene con boquilla concentradora y funda térmica.</div><span>Guardar</span></div>
+              <div><b>¿La planchita sirve para pelo rizado?</b><span>Responder</span></div>
+              <div><b>¿La planchita mini viene en negro?</b><span>Responder</span></div>
+            </div></div></sc-if>
+      <p class="g-pan-nota">Datos de ejemplo. Los tableros están en todos los planes. <a href="/planes/">Ver los planes</a></p>
     </section>
-    </sc-if>
 
-    <sc-if value="{{enHoras}}" hint-placeholder-val="{{ false }}">
-    <section class="g-sec" id="calc-horas" role="tabpanel" style="padding-top:40px">
+    <section class="g-riesgo" id="mas">
       <div class="g-in">
-        <h2 class="g-h2">Cada duda respondida a tiempo es una venta más cerca</h2>
-        <p class="g-baj">Alguien pregunta por una medida, el stock o el envío. Si recibe la respuesta en el momento, sigue en tu tienda y compra. Guidelia le contesta ahí mismo, sin pasar por WhatsApp y sin esperas.</p>
-        <ul class="g-puntos3">
-          <li><b>Responde ahí mismo.</b><span>En la misma página, al lado del producto que está mirando.</span></li>
-          <li><b>Responde siempre.</b><span>De noche, el fin de semana y en los días de campaña, cuando todos preguntan a la vez.</span></li>
-          <li><b>Tu equipo recupera tiempo.</b><span>Stock, medidas, envíos, «¿cuál me conviene?»: lo que se repite todos los días lo contesta el asesor.</span></li>
-        </ul>
-        <div class="g-calc">
-          <h3>¿Cuántas horas te ahorrás?</h3>
-          <div class="g-campo"><label for="h-dia">Consultas que recibís por día</label><div class="g-campo-u"><input id="h-dia" type="number" inputmode="numeric" min="0" step="5" value="{{dia}}" onChange="{{cDia}}"></div></div>
-          <div class="g-campo"><label for="h-min">Minutos que lleva cada una</label><div class="g-campo-u"><input id="h-min" type="number" inputmode="numeric" min="1" step="1" value="{{min}}" onChange="{{cMin}}"><span>min</span></div></div>
-          <div class="g-campo"><label for="h-pct">Parte que el asesor puede resolver</label><div class="g-campo-u"><input id="h-pct" type="number" inputmode="numeric" min="0" max="100" step="5" value="{{pct}}" onChange="{{cPct}}"><span>%</span></div></div>
-          <div class="g-campo"><label for="h-valor">Costo de una hora de tu equipo</label><div class="g-campo-u pre"><input id="h-valor" type="number" inputmode="numeric" min="0" step="500" value="{{valor}}" onChange="{{cValor}}"><span>$</span></div></div>
+        <h2 class="g-h2 g-rev">Y además, en tu panel</h2>
+        <div class="g-lista">
+          <div class="g-li g-rev"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></i><div><b>Conversaciones</b><span>Leé cada conversación completa, con búsqueda y filtros.</span></div></div>
+          <div class="g-li g-rev"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 14h6M9 17h4"></path></svg></i><div><b>Reportes</b><span>«Preguntale a la IA»: pedí un reporte en lenguaje simple y bajalo en PDF.</span></div></div>
+          <div class="g-li g-rev"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg></i><div><b>Enriquecimiento de catálogo</b><span>Te marca qué fichas están incompletas y qué dato les falta.</span></div></div>
+          <div class="g-li g-rev"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg></i><div><b>Potenciar productos</b><span>Elegí lo que querés vender y el asesor lo recomienda primero.</span></div></div>
+          <div class="g-li g-rev"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.3-1-1.5-1-2.6 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"></path><circle cx="7.5" cy="11" r="1"></circle><circle cx="10" cy="7" r="1"></circle><circle cx="15" cy="7.5" r="1"></circle></svg></i><div><b>Apariencia y comportamiento</b><span>Nombre, foto, colores, tono y qué hacer cuando no sabe algo.</span></div></div>
+          <div class="g-li g-rev"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"></path><path d="M12 18l4-6"></path></svg></i><div><b>Plan y consumo</b><span>Cuántas conversaciones llevás en el mes contra el cupo de tu plan.</span></div></div>
         </div>
-        <div class="g-res" aria-live="polite">
-          <h3>Tu equipo recupera</h3>
-          <div class="g-res-g">{{hHoras}} h<small>por mes</small></div>
-          <div class="g-res-f">
-            <div><span>Equivale a</span><b>{{hJornadas}}</b></div>
-            <div><span>Valor del tiempo ahorrado</span><b>{{hPesos}}</b></div>
-          </div>
-          <p>Si hace falta una persona (una cotización mayorista, por ejemplo), la solicitud llega a tu panel con los datos del cliente.</p>
-          <a class="g-btn g-btn--blanco" href="#demo">Medirlo con mis consultas</a>
+        <a class="g-btn g-btn--rojo g-cta" href="#demo">Probalo en tu tienda</a>
+      </div>
+    </section>
+
+    <section class="g-faq-sec" id="faq">
+      <div class="g-in">
+        <h2 class="g-h2 g-rev">Preguntas sobre Shopping Intelligence</h2>
+        <div class="g-faq">
+          <details><summary>¿Necesito el asesor para usar Shopping Intelligence?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Sí. La información sale de las conversaciones del asesor con tus compradores: sin asesor no hay círculo.</p></details>
+          <details><summary>¿En qué plan están los tableros?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>En todos. Los tres planes (Esencial, Crecimiento y A medida) incluyen los tableros, los reportes con IA, potenciar productos y el enriquecimiento de catálogo. Solo cambia cuántas conversaciones atiende el asesor por mes.</p></details>
+          <details><summary>¿Los datos del panel son de mi tienda?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Sí, salen de las conversaciones de tu tienda. Los números que ves en esta página son de ejemplo.</p></details>
+          <details><summary>¿Cómo se miden las ventas asistidas?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>Mostramos por separado las ventas directas (el producto que recomendó el asesor aparece en la orden) y las indirectas (la persona habló con el asesor antes de comprar, dentro de unos 7 días). Solo contamos órdenes pagadas. Es una medición de asociación, no una prueba de causa: por eso en el piloto comparamos también con y sin conversación.</p></details>
         </div>
       </div>
     </section>
-    </sc-if>
+
     <section class="g-cierre" id="demo">
       <div class="g-in">
         <div class="g-rev">
@@ -685,6 +827,7 @@ a{color:#0E4A62}a:hover{color:#072C3B}
           <ol class="g-pasos3"><li><b>1</b>Llenás el formulario</li><li><b>2</b>Te mostramos la demo con tu catálogo</li><li><b>3</b>Lo activás y lo medimos 60 días</li></ol>
         </div>
         <form class="g-form" onSubmit="{{noEnviar}}">
+          <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label for="g-trampa">No completar</label><input id="g-trampa" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="g-campo"><label for="g-tienda">Dirección de tu tienda</label><input id="g-tienda" type="url" inputmode="url" placeholder="https://tutienda.com" autocomplete="url" onChange="{{cTienda}}"></div>
           <div class="g-campo"><label for="g-nombre">Tu nombre</label><input id="g-nombre" type="text" placeholder="Nombre y apellido" autocomplete="name" onChange="{{cNombre}}"></div>
           <div class="g-campo"><label for="g-email">Email</label><input id="g-email" type="email" inputmode="email" placeholder="vos@tutienda.com" autocomplete="email" onChange="{{cEmail}}"></div>
@@ -700,9 +843,9 @@ a{color:#0E4A62}a:hover{color:#072C3B}
   </main>
 
   <footer class="g-pie">
-    <details><summary>Producto<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><div><a href="/version-prueba/producto/">El asesor</a><a href="/version-prueba/shopping-intelligence/">Shopping Intelligence</a><a href="/version-prueba/planes/">Planes</a><a href="/version-prueba/calculadora/">Calculadora</a></div></details>
-    <details><summary>Recursos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><div><a href="/version-prueba/blog/">Blog</a><a href="#demo">Pedí tu demo</a></div></details>
-    <details><summary>Legal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><div><a href="https://guidelia.com.ar/privacidad/">Política de privacidad</a></div></details>
+    <details><summary>Producto<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><div><a href="/producto/">El asesor</a><a href="/shopping-intelligence/">Shopping Intelligence</a><a href="/planes/">Planes</a><a href="/planes/#calculadora">Calculadora</a></div></details>
+    <details><summary>Recursos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><div><a href="/blog/">Blog</a><a href="#demo">Pedí tu demo</a></div></details>
+    <details><summary>Legal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><div><a href="/privacidad/">Política de privacidad</a></div></details>
     <img src="/img/logo-guidelia-sobre-oscuro.svg" alt="Guidelia">
     <p>Guidelia es un asesor de compras con IA para tiendas online. Atiende a cada comprador dentro de tu tienda, responde con tu catálogo real, recomienda productos y los suma al carrito, a cualquier hora.</p>
     <small>© 2026 Guidelia · Asesor de compras con IA</small>
@@ -710,11 +853,11 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":8200}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = Object.assign({ menu: false, datos: {}, nota: "" }, { tab: "ventas" });
+    this.state = Object.assign({ menu: false, datos: {}, nota: "" }, { tab: 0 });
   }
   componentDidMount() {
     var self = this;
@@ -798,41 +941,17 @@ class Component extends DCLogic {
     return v;
   }
   pagina(st) {
-    var self = this;
-    var val = function (k, d) { return st[k] == null ? d : st[k]; };
-    var num = function (s) { var v = parseFloat(String(s).replace(",", ".")); return isFinite(v) && v >= 0 ? v : 0; };
-    var fmt = function (n, d) { d = d || 0; return n.toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d }); };
-    var usd = function (n) { return "US$ " + fmt(Math.round(n)); };
-    var cambio = function (k) { return function (e) { var o = {}; o[k] = e && e.target ? e.target.value : ""; self.setState(o); }; };
-    var ses = val("ses", "30000"), conv = val("conv", "1.5"), ticket = val("ticket", "60");
-    var MEJORA = 0.10, ENGAGE = 0.03;
-    var s = num(ses), cv = num(conv) / 100, tk = num(ticket);
-    var base = s * cv * tk, incMes = base * MEJORA, hay = base > 0;
-    var v = {
-      ses: ses, conv: conv, ticket: ticket, cSes: cambio("ses"), cConv: cambio("conv"), cTicket: cambio("ticket"),
-      hay: hay, vacio: !hay,
-      convDe: fmt(cv * 100, 2), convA: fmt(cv * (1 + MEJORA) * 100, 2),
-      incMes: usd(incMes), incAnio: usd(incMes * 12),
-      conversaciones: fmt(Math.round(s * ENGAGE))
+    var self = this, tab = st.tab || 0;
+    var NOMBRES = ["Resumen", "Ventas", "Contactos", "Conocimiento"];
+    return {
+      tabs: NOMBRES.map(function (n, k) { return { n: n, sel: tab === k ? "true" : "false", pick: function () { self.setState({ tab: k }); } }; }),
+      tab0: tab === 0, tab1: tab === 1, tab2: tab === 2, tab3: tab === 3
     };
-    var tab = st.tab || "ventas";
-    var dia = val("dia", "25"), min = val("min", "6"), pct = val("pct", "60"), valor = val("valor", "8000");
-    var horas = (num(dia) * 30 * num(min) * (Math.min(100, num(pct)) / 100)) / 60;
-    v.selVentas = tab === "ventas" ? "true" : "false"; v.selHoras = tab === "horas" ? "true" : "false";
-    v.enVentas = tab === "ventas"; v.enHoras = tab === "horas";
-    v.irVentas = function () { self.setState({ tab: "ventas" }); }; v.irHoras = function () { self.setState({ tab: "horas" }); };
-    v.dia = dia; v.min = min; v.pct = pct; v.valor = valor;
-    v.cDia = cambio("dia"); v.cMin = cambio("min"); v.cPct = cambio("pct"); v.cValor = cambio("valor");
-    v.hHoras = fmt(Math.round(horas * 10) / 10, horas < 10 ? 1 : 0);
-    v.hJornadas = fmt(Math.round((horas / 8) * 10) / 10, 1) + " jornadas de 8 h";
-    v.hPesos = "$ " + fmt(Math.round(horas * num(valor))) + " por mes";
-    return v;
   }
 }
 
-// Sitio (version-prueba, celular): el formulario envía de verdad a /api/demo, igual que guidelia.com.ar.
-var GdPrevEnvioMovil = Component;
-Component = class extends GdPrevEnvioMovil {
+var GdPrevEnvio = Component;
+Component = class extends GdPrevEnvio {
   renderVals() {
     var v = super.renderVals() || {};
     var self = this, env = (this.state || {}).gdEnvio;
@@ -846,7 +965,6 @@ Component = class extends GdPrevEnvioMovil {
     var $ = function (id) { return document.getElementById(id); };
     var val = function (id) { var el = $(id); return el ? String(el.value || "").trim() : ""; };
     var aviso = function (texto, clase) { self.setState({ gdEnvio: { texto: texto, clase: clase } }); };
-    // Número en formato internacional (+549... para celulares argentinos), o null si no tiene la cantidad de dígitos correcta.
     var telefono = function () {
       var pref = val("g-pref") || "+54";
       var d = val("g-tel").replace(/\D/g, "").replace(/^0+/, "");
@@ -857,14 +975,17 @@ Component = class extends GdPrevEnvioMovil {
       if (pref === "+1") return d.length === 10 ? "+1" + d : null;
       return d.length >= 7 && d.length <= 11 ? pref + d : null;
     };
-    var datos = { nombre: val("g-nombre"), tienda: val("g-tienda"), email: val("g-email"), visitas: val("g-visitas"), plataforma: val("g-plat"), sitio_web: "" };
+    var datos = { nombre: val("g-nombre"), tienda: val("g-tienda"), email: val("g-email"), visitas: val("g-visitas"), plataforma: val("g-plat") || "Otra", sitio_web: val("g-trampa") };
+    var falta = [];
+    if (!datos.tienda) falta.push("la dirección de tu tienda");
+    if (!datos.nombre) falta.push("tu nombre");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(datos.email)) falta.push("un email válido");
+    if (!datos.visitas) falta.push("las visitas por mes");
+    if (falta.length) return aviso("Nos falta " + (falta.length < 2 ? falta[0] : falta.slice(0, -1).join(", ") + " y " + falta[falta.length - 1]) + ".", "mal");
     var tel = telefono();
-    if (!datos.tienda || !datos.nombre) return aviso("Completá la dirección de tu tienda y tu nombre.", "mal");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(datos.email)) return aviso("Revisá el email.", "mal");
     if (!tel) return aviso("Revisá el teléfono: con código de área, sin 0 ni 15.", "mal");
-    if (!datos.visitas) return aviso("Elegí cuántas visitas mensuales tiene tu tienda, aproximadamente.", "mal");
     this.gdOcupado = true;
-    aviso("Enviando…", "ok");
+    aviso("Enviando…", "");
     datos.telefono = tel;
     fetch("/api/demo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) })
       .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { j.ok = res.ok && j.ok !== false; j.status = res.status; return j; }); })
@@ -876,6 +997,7 @@ Component = class extends GdPrevEnvioMovil {
         }
         aviso("¡Listo! Recibimos tu solicitud. Te llevamos a la página de próximos pasos…", "ok");
         try { sessionStorage.setItem("gd_demo", JSON.stringify({ n: datos.nombre.split(/\s+/)[0].slice(0, 30), p: datos.plataforma, v: datos.visitas, t: Date.now() })); } catch (e) {}
+        if (window.dataLayer) window.dataLayer.push({ event: "solicitud_demo", plataforma: datos.plataforma, visitas: datos.visitas });
         window.location.assign("/gracias/");
       });
   }

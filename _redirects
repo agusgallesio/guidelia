@@ -4,3 +4,11 @@
 /blog/chatbot-para-tienda-online-que-es-y-cuando-conviene     /blog/agente-de-ia-para-tienda-online-que-es-y-cuando-conviene/    301
 /blog/chatbot-de-preguntas-frecuentes-vs-asesor-de-compras-con-ia/    /blog/agente-de-ia-vs-respuestas-automaticas-de-preguntas-frecuentes/    301
 /blog/chatbot-de-preguntas-frecuentes-vs-asesor-de-compras-con-ia     /blog/agente-de-ia-vs-respuestas-automaticas-de-preguntas-frecuentes/    301
+
+# Prototipo 2 (4-dic-2026): la calculadora vive en Planes y cada página termina con el formulario de demo.
+/calculadora/    /planes/#calculadora    301
+/calculadora     /planes/#calculadora    301
+/demo/           /#demo                  301
+/demo            /#demo                  301
+/version-prueba/*    /    301
+/version-prueba      /    301
