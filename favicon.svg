@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Guidelia</title>
-  <rect width="64" height="64" rx="15" fill="#0B4B64"/>
-  <path d="M32 9Q36 28 55 32Q36 36 32 55Q28 36 9 32Q28 28 32 9Z" fill="#FF3231"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><title>Guidelia</title><defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6FB8D3"/><stop offset=".55" stop-color="#1C6280"/><stop offset="1" stop-color="#0E4A62"/></linearGradient></defs><path fill="url(#t)" d="M24 0H76A24 24 0 0 1 100 24V76A24 24 0 0 1 76 100H24A24 24 0 0 1 0 76V24A24 24 0 0 1 24 0Z"/><path fill="#FFFFFF" d="M53 36H79A11 11 0 0 1 90 47V79A11 11 0 0 1 79 90H53A11 11 0 0 1 42 79V47A11 11 0 0 1 53 36Z"/><path transform="translate(51 48) scale(1.25)" fill="#F2383B" d="M12 0c.9 6.2 4.9 10.6 12 12-7.1 1.4-11.1 5.8-12 12-.9-6.2-4.9-10.6-12-12C7.1 10.6 11.1 6.2 12 0Z"/></svg>
