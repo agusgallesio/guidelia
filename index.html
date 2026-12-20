@@ -589,6 +589,17 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 
 /* Marca v3 (Prototipo 3, 16-dic-2026): el símbolo es más alto que el logo anterior, así que el alto sube para que la palabra se lea igual */
 .g-bar-in img{height:26px}
+/* Encabezado del chat (20-dic-2026): isotipo de Guidelia, fondo con profundidad y estado al lado del texto */
+.g-chat .g-ch{gap:13px;padding:15px 16px;background:radial-gradient(90% 160% at 0% 0%,rgba(79,166,196,.42),rgba(79,166,196,0) 62%),linear-gradient(115deg,#0E4A62 0%,#0A3547 60%,#072C3B 100%);box-shadow:inset 0 -1px 0 rgba(255,255,255,.07)}
+.g-av.g-av--iso{width:42px;height:42px;border-radius:24%;background:none;box-shadow:0 8px 18px -8px rgba(0,0,0,.6)}
+.g-av.g-av--iso svg{width:100%;height:100%}
+.g-av.g-av--iso::after{display:none}
+.g-chat .g-ch b{font-size:16.5px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.g-chat .g-ch .g-linea{display:flex;align-items:center;gap:7px;margin-top:4px;font-size:13px;line-height:1.2;color:#CFE6EF}
+.g-linea i{width:7px;height:7px;border-radius:50%;background:#3DDC91;box-shadow:0 0 0 3px rgba(61,220,145,.2)}
+.d .d-win-chat .g-ch{padding:17px 18px}
+.d .d-win-chat .d-win-x{width:30px;height:30px;background:none;color:#BFDCE7}
+.d .d-win-chat .d-win-x svg{width:18px;height:18px}
 .d-logo img{height:32px}
 .g-firma img{height:14px}
 .g-pie img{height:30px}
@@ -646,8 +657,8 @@ a{color:#0E4A62}a:hover{color:#072C3B}
             </div>
             <div class="g-chat d-win-chat" role="img" aria-label="{{chatLabel}}">
             <div class="g-ch" aria-hidden="true">
-              <span class="g-av"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.9 6.2 4.9 10.6 12 12-7.1 1.4-11.1 5.8-12 12-.9-6.2-4.9-10.6-12-12C7.1 10.6 11.1 6.2 12 0Z"></path></svg></span>
-              <span><b>Asesor de la tienda</b><small>En línea</small></span>
+              <span class="g-av g-av--iso"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g-iso-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CCBE1"></stop><stop offset=".55" stop-color="#3C8FB3"></stop><stop offset="1" stop-color="#1C6280"></stop></linearGradient></defs><path fill="url(#g-iso-t)" d="M24 0H76A24 24 0 0 1 100 24V76A24 24 0 0 1 76 100H24A24 24 0 0 1 0 76V24A24 24 0 0 1 24 0Z"></path><path fill="#FFFFFF" d="M53 36H79A11 11 0 0 1 90 47V79A11 11 0 0 1 79 90H53A11 11 0 0 1 42 79V47A11 11 0 0 1 53 36Z"></path><path transform="translate(51 48) scale(1.25)" fill="#F2383B" d="M12 0c.9 6.2 4.9 10.6 12 12-7.1 1.4-11.1 5.8-12 12-.9-6.2-4.9-10.6-12-12C7.1 10.6 11.1 6.2 12 0Z"></path></svg></span>
+              <span><b>Asesor de la tienda</b><small class="g-linea"><i></i>En línea</small></span>
               <span class="d-win-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></span>
             </div>
             <div class="g-cb" aria-hidden="true">
