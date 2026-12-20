@@ -28,7 +28,7 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;family=DM+Serif+Display&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Outfit:wght@500&amp;family=DM+Mono:wght@400;500&amp;family=DM+Serif+Display&amp;display=swap">
 <style>
 body{margin:0;background:#061A23}
 a{color:#0E4A62}a:hover{color:#072C3B}
@@ -170,8 +170,12 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 
 /* Capítulos con píldora fija */
 .g-sih{font-size:27px;line-height:1.12}
-.g-sibig{display:block;margin-top:.06em;padding-bottom:.18em;margin-bottom:-.12em;font-size:1.36em;line-height:1.05;letter-spacing:-.045em;background:linear-gradient(100deg,#072C3B 0%,#0E4A62 22%,#2F9FD0 42%,#8FDDF5 50%,#2F9FD0 58%,#0E4A62 78%,#072C3B 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gSiBrillo 9s ease-in-out infinite}
+.g-sibig{display:block;margin-top:.06em;font-size:1.36em;font-family:'Outfit','Figtree',sans-serif;font-weight:500;line-height:1.05;letter-spacing:-.045em;background:linear-gradient(100deg,#072C3B 0%,#0E4A62 18%,#1C6280 36%,#2581A8 50%,#1C6280 64%,#0E4A62 82%,#072C3B 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gSiBrillo 9s ease-in-out infinite}
+/* 15-dic-2026: el degradado se recorta al borde de la caja; aire abajo para que no se corten las letras con cola (p, g) */
+.g-sibig{padding-bottom:.16em;margin-bottom:-.1em;line-height:1.12 !important}
+.g-si-din{padding-bottom:.12em}
 @keyframes gSiBrillo{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.g .g-sibig,.g .g-si-din{background-size:100% 100% !important}}
 .g-cap-sec{padding:64px 0 24px;background:#FFFFFF}
 .g-pild-w{position:sticky;top:80px;z-index:20;display:flex;justify-content:center;margin:28px 0 8px;pointer-events:none}
 .g-pild{position:relative;display:grid;grid-template-columns:repeat(3,auto);padding:4px;border-radius:999px;background:#FFFFFF;border:1px solid var(--linea);box-shadow:0 10px 30px -12px rgba(7,44,59,.28);pointer-events:auto}
@@ -334,7 +338,7 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 .g-plat-sec{padding:0 0 64px;background:var(--gris)}
 .g-plat-sec .g-plat{margin-top:0}
 .g-plat p a{color:var(--pet);font-weight:600}
-.g-si-din{font-style:normal;font-weight:700;background:linear-gradient(100deg,#0E4A62 0%,#2F9FD0 30%,#8FDDF5 50%,#2F9FD0 70%,#0E4A62 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gSiBrillo 6s ease-in-out infinite}
+.g-si-din{font-style:normal;font-family:'Outfit','Figtree',sans-serif;font-weight:500;letter-spacing:-.045em;background:linear-gradient(100deg,#072C3B 0%,#0E4A62 18%,#1C6280 36%,#2581A8 50%,#1C6280 64%,#0E4A62 82%,#072C3B 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gSiBrillo 9s ease-in-out infinite}
 .g-plcar{display:flex;gap:12px;margin-top:28px;padding:0 20px 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
 .g-plcar::-webkit-scrollbar{display:none}
 .g-planes .g-plcar .g-plan{flex:0 0 84%;margin:0;scroll-snap-align:start}
@@ -348,13 +352,22 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 @keyframes gPop{0%{transform:scale(.3)}60%{transform:scale(1.2)}100%{transform:none}}
 @keyframes gTap{from{transform:scale(.3);opacity:.9}to{transform:scale(1.9);opacity:0}}
 @media (prefers-reduced-motion:reduce){.g *{animation:none !important;transition:none !important}.g-rev{opacity:1;transform:none}}
+
+/* Marca v3 (Prototipo 3, 16-dic-2026): el símbolo es más alto que el logo anterior, así que el alto sube para que la palabra se lea igual */
+.g-bar-in img{height:26px}
+.d-logo img{height:32px}
+.g-firma img{height:14px}
+.g-pie img{height:30px}
+.d-pie-g img{height:32px;width:auto}
+.g-si-iso{display:block;width:84px;height:74px;margin:0 auto 22px}
+.g-sih + .g-baj{margin-top:20px}
 </style>
 </helmet>
 
 <div class="g g-sin-anim" id="g-raiz">
   <header class="g-bar" id="g-bar">
    <div class="g-bar-in">
-    <a href="/" aria-label="Guidelia, inicio"><img src="/img/logo-guidelia-sobre-oscuro.svg" alt="Guidelia"></a>
+    <a href="/" aria-label="Guidelia, inicio"><img src="/img/p3-logo-claro.svg" alt="Guidelia"></a>
     <a class="g-bar-btn" href="#demo">Probalo en tu tienda</a>
     <button type="button" class="g-menu-btn" aria-expanded="{{menuExp}}" aria-label="{{menuLabel}}" onClick="{{menuToggle}}">
       <sc-if value="{{menuNo}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if>
@@ -425,7 +438,7 @@ a{color:#0E4A62}a:hover{color:#072C3B}
             </div>
             <div class="g-cf" aria-hidden="true">
               <div class="g-inp {{inOn}}"><span class="g-inp-t {{inPh}}">{{inTxt}}<sc-if value="{{typing}}" hint-placeholder-val="{{ false }}"><i class="g-caret"></i></sc-if></span><span class="g-send {{inOn}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"></path></svg></span></div>
-              <div class="g-firma"><span>Asesor IA impulsado por</span><img src="/img/logo-guidelia.svg" alt="Guidelia"></div>
+              <div class="g-firma"><span>Asesor IA impulsado por</span><img src="/img/p3-logo.svg" alt="Guidelia"></div>
             </div>
           </div>
         </div>
@@ -459,6 +472,7 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 
     <section class="g-cap-sec" id="como-vende">
       <div class="g-in g-centro g-rev">
+        <img class="g-si-iso" src="/img/p3-si-animado.svg" alt="" width="84" height="74">
         <h2 class="g-h2 g-sih">Te presentamos <span class="g-sibig">Shopping Intelligence</span></h2>
         <p class="g-baj">Convierte cada conversación con tus compradores en ventas y en un catálogo más completo. Son tres pasos y cada uno alimenta al siguiente.</p>
       </div>
@@ -612,7 +626,7 @@ a{color:#0E4A62}a:hover{color:#072C3B}
     <details><summary>Producto<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><div><a href="/producto/">El asesor</a><a href="/shopping-intelligence/">Shopping Intelligence</a><a href="/planes/">Planes</a><a href="/planes/#calculadora">Calculadora</a></div></details>
     <details><summary>Recursos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><div><a href="/blog/">Blog</a><a href="#demo">Pedí tu demo</a></div></details>
     <details><summary>Legal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><div><a href="/privacidad/">Política de privacidad</a></div></details>
-    <img src="/img/logo-guidelia-sobre-oscuro.svg" alt="Guidelia">
+    <img src="/img/p3-logo-claro.svg" alt="Guidelia">
     <p>Guidelia es un asesor de compras con IA para tiendas online. Atiende a cada comprador dentro de tu tienda, responde con tu catálogo real, recomienda productos y los suma al carrito, a cualquier hora.</p>
     <small>© 2026 Guidelia · Asesor de compras con IA</small>
   </footer>

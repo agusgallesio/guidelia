@@ -28,7 +28,7 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;family=DM+Serif+Display&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Outfit:wght@500&amp;family=DM+Mono:wght@400;500&amp;family=DM+Serif+Display&amp;display=swap">
 <style>
 body{margin:0;background:#061A23}
 a{color:#0E4A62}a:hover{color:#072C3B}
@@ -170,8 +170,9 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 
 /* Capítulos con píldora fija */
 .g-sih{font-size:27px;line-height:1.12}
-.g-sibig{display:block;margin-top:.06em;font-size:1.36em;line-height:1.05;letter-spacing:-.045em;background:linear-gradient(100deg,#072C3B 0%,#0E4A62 22%,#2F9FD0 42%,#8FDDF5 50%,#2F9FD0 58%,#0E4A62 78%,#072C3B 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gSiBrillo 9s ease-in-out infinite}
+.g-sibig{display:block;margin-top:.06em;font-size:1.36em;font-family:'Outfit','Figtree',sans-serif;font-weight:500;line-height:1.05;letter-spacing:-.045em;background:linear-gradient(100deg,#072C3B 0%,#0E4A62 18%,#1C6280 36%,#2581A8 50%,#1C6280 64%,#0E4A62 82%,#072C3B 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gSiBrillo 9s ease-in-out infinite}
 @keyframes gSiBrillo{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.g .g-sibig,.g .g-si-din{background-size:100% 100% !important}}
 .g-cap-sec{padding:64px 0 24px;background:#FFFFFF}
 .g-pild-w{position:sticky;top:80px;z-index:20;display:flex;justify-content:center;margin:28px 0 8px;pointer-events:none}
 .g-pild{position:relative;display:grid;grid-template-columns:repeat(3,auto);padding:4px;border-radius:999px;background:#FFFFFF;border:1px solid var(--linea);box-shadow:0 10px 30px -12px rgba(7,44,59,.28);pointer-events:auto}
@@ -510,6 +511,7 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 .d-cab.d-cab--relato{margin-bottom:72px}
 .d-cab--relato .g-sih{font-size:52px;line-height:1.06}
 .d-cab--relato .g-sibig{font-size:1.32em}
+.d-cab--relato .g-baj{margin-top:28px;text-wrap:balance}
 .d-indice .d-pasos-nav{margin-top:0}
 
 /* Hero del inicio centrado, como en el celular */
@@ -560,7 +562,7 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 .d .d-hero-btns{justify-content:center;margin-top:48px}
 .d .g-hero .d-hero-ok{justify-content:center;margin-top:20px}
 /* Ajustes 4-dic, iguales al celular */
-.g-si-din{font-style:normal;font-weight:700;background:linear-gradient(100deg,#0E4A62 0%,#2F9FD0 30%,#8FDDF5 50%,#2F9FD0 70%,#0E4A62 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gSiBrillo 6s ease-in-out infinite}
+.g-si-din{font-style:normal;font-family:'Outfit','Figtree',sans-serif;font-weight:500;letter-spacing:-.045em;padding-bottom:.12em;background:linear-gradient(100deg,#072C3B 0%,#0E4A62 18%,#1C6280 36%,#2581A8 50%,#1C6280 64%,#0E4A62 82%,#072C3B 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gSiBrillo 9s ease-in-out infinite}
 .d-plat p a{color:var(--pet);font-weight:600}
 #plataformas .d-plat{margin-top:0}
 /* Datos: las 4 tarjetas en fila, mismo tamaño, deslizables si no entran */
@@ -571,19 +573,26 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 .d .d-datos .g-dato strong{font-size:19px !important;line-height:1.3 !important}
 .d .d-datos .g-dato p{font-size:15px !important;line-height:1.55 !important}
 .d .d-datos .g-dato small{font-size:12.5px !important}
-.g-fila .g-si-din{background-image:linear-gradient(100deg,#0E4A62 0%,#1C6E92 35%,#2F9FD0 50%,#1C6E92 65%,#0E4A62 100%)}
 /* Pasos sin numeración */
 .d-pasos-nav button b{display:none}
 .g-sibig{padding-bottom:.14em;margin-bottom:-.08em;line-height:1.12 !important}
 .d .d-planes .g-plan ul{align-content:start}
 .d-planes-calc{display:flex;justify-content:center;margin-top:48px}
 .d-planes-calc .g-btn{width:auto;padding:0 32px}
+
+/* Marca v3 (Prototipo 3, 16-dic-2026): el símbolo es más alto que el logo anterior, así que el alto sube para que la palabra se lea igual */
+.g-bar-in img{height:26px}
+.d-logo img{height:32px}
+.g-firma img{height:14px}
+.g-pie img{height:30px}
+.d-pie-g img{height:32px;width:auto}
+.g-si-iso{display:block;width:100px;height:88px;margin:0 auto 28px}
 </style>
 </helmet>
 <div class="g d g-sin-anim" id="g-raiz">
   <header class="d-nav" id="d-nav">
     <div class="d-nav-in">
-      <a class="d-logo" href="/" aria-label="Guidelia, inicio"><img src="/img/logo-guidelia-sobre-oscuro.svg" alt="Guidelia"></a>
+      <a class="d-logo" href="/" aria-label="Guidelia, inicio"><img src="/img/p3-logo-claro.svg" alt="Guidelia"></a>
       <nav class="d-links" aria-label="Secciones">
         <a href="/producto/">Producto</a>
         <a href="/shopping-intelligence/">Shopping Intelligence</a>
@@ -666,7 +675,7 @@ a{color:#0E4A62}a:hover{color:#072C3B}
             </div>
             <div class="g-cf" aria-hidden="true">
               <div class="g-inp {{inOn}}"><span class="g-inp-t {{inPh}}">{{inTxt}}<sc-if value="{{typing}}" hint-placeholder-val="{{ false }}"><i class="g-caret"></i></sc-if></span><span class="g-send {{inOn}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"></path></svg></span></div>
-              <div class="g-firma"><span>Asesor IA impulsado por</span><img src="/img/logo-guidelia.svg" alt="Guidelia"></div>
+              <div class="g-firma"><span>Asesor IA impulsado por</span><img src="/img/p3-logo.svg" alt="Guidelia"></div>
             </div>
             </div>
           </div>
@@ -702,6 +711,7 @@ a{color:#0E4A62}a:hover{color:#072C3B}
     <section class="d-sec d-sec--gris" id="como-vende">
       <div class="g-in">
         <div class="d-cab centro d-cab--relato g-rev">
+          <img class="g-si-iso" src="/img/p3-si-animado.svg" alt="" width="100" height="88">
           <h2 class="g-h2 g-sih">Te presentamos <span class="g-sibig">Shopping Intelligence</span></h2>
           <p class="g-baj">Convierte cada conversación con tus compradores en ventas y en un catálogo más completo. Son tres pasos y cada uno alimenta al siguiente.</p>
         </div>
@@ -869,7 +879,7 @@ a{color:#0E4A62}a:hover{color:#072C3B}
     <div class="g-in">
       <div class="d-pie-g">
         <div>
-          <img src="/img/logo-guidelia-sobre-oscuro.svg" alt="Guidelia">
+          <img src="/img/p3-logo-claro.svg" alt="Guidelia">
           <p>Guidelia es un asesor de compras con IA para tiendas online. Atiende a cada comprador dentro de tu tienda, responde con tu catálogo real, recomienda productos y los suma al carrito, a cualquier hora. Lo que no sabe lo deriva a tu equipo, y cada conversación queda en tu panel.</p>
         </div>
         <nav aria-label="Producto"><h4>Producto</h4><a href="/producto/">El asesor</a><a href="/shopping-intelligence/">Shopping Intelligence</a><a href="/planes/">Planes</a><a href="/planes/#calculadora">Calculadora</a></nav>

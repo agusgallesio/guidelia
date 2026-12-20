@@ -611,12 +611,21 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 .g-dest-f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .g-dest > em,.g-dest > h2,.g-dest > p,.g-dest > span{z-index:1}
 .g-dest::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(0deg,rgba(4,20,27,.96) 0%,rgba(4,20,27,.78) 45%,rgba(4,20,27,.1) 100%)}
+
+/* Marca v3 (Prototipo 3, 16-dic-2026): el símbolo es más alto que el logo anterior, así que el alto sube para que la palabra se lea igual */
+.g-bar-in img{height:26px}
+.d-logo img{height:32px}
+.g-firma img{height:14px}
+.g-pie img{height:30px}
+.d-pie-g img{height:32px;width:auto}
+.g-si-iso{display:block;width:84px;height:74px;margin:0 auto 22px}
+.g-sih + .g-baj{margin-top:20px}
 </style>
 </helmet>
 <div class="g g-sin-anim" id="g-raiz">
   <header class="g-bar" id="g-bar">
    <div class="g-bar-in">
-    <a href="/" aria-label="Guidelia, inicio"><img src="/img/logo-guidelia-sobre-oscuro.svg" alt="Guidelia"></a>
+    <a href="/" aria-label="Guidelia, inicio"><img src="/img/p3-logo-claro.svg" alt="Guidelia"></a>
     <a class="g-bar-btn" href="#demo">Probalo en tu tienda</a>
     <button type="button" class="g-menu-btn" aria-expanded="{{menuExp}}" aria-label="{{menuLabel}}" onClick="{{menuToggle}}">
       <sc-if value="{{menuNo}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if>
@@ -690,7 +699,7 @@ a{color:#0E4A62}a:hover{color:#072C3B}
     <details><summary>Producto<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><div><a href="/producto/">El asesor</a><a href="/shopping-intelligence/">Shopping Intelligence</a><a href="/planes/">Planes</a><a href="/planes/#calculadora">Calculadora</a></div></details>
     <details><summary>Recursos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><div><a href="/blog/">Blog</a><a href="#demo">Pedí tu demo</a></div></details>
     <details><summary>Legal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><div><a href="/privacidad/">Política de privacidad</a></div></details>
-    <img src="/img/logo-guidelia-sobre-oscuro.svg" alt="Guidelia">
+    <img src="/img/p3-logo-claro.svg" alt="Guidelia">
     <p>Guidelia es un asesor de compras con IA para tiendas online. Atiende a cada comprador dentro de tu tienda, responde con tu catálogo real, recomienda productos y los suma al carrito, a cualquier hora.</p>
     <small>© 2026 Guidelia · Asesor de compras con IA</small>
   </footer>

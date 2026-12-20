@@ -28,7 +28,7 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;family=DM+Serif+Display&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Outfit:wght@500&amp;family=DM+Mono:wght@400;500&amp;family=DM+Serif+Display&amp;display=swap">
 <style>
 body{margin:0;background:#061A23}
 a{color:#0E4A62}a:hover{color:#072C3B}
@@ -170,8 +170,9 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 
 /* Capítulos con píldora fija */
 .g-sih{font-size:27px;line-height:1.12}
-.g-sibig{display:block;margin-top:.06em;font-size:1.36em;line-height:1.05;letter-spacing:-.045em;background:linear-gradient(100deg,#072C3B 0%,#0E4A62 22%,#2F9FD0 42%,#8FDDF5 50%,#2F9FD0 58%,#0E4A62 78%,#072C3B 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gSiBrillo 9s ease-in-out infinite}
+.g-sibig{display:block;margin-top:.06em;font-size:1.36em;font-family:'Outfit','Figtree',sans-serif;font-weight:500;line-height:1.05;letter-spacing:-.045em;background:linear-gradient(100deg,#072C3B 0%,#0E4A62 18%,#1C6280 36%,#2581A8 50%,#1C6280 64%,#0E4A62 82%,#072C3B 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gSiBrillo 9s ease-in-out infinite}
 @keyframes gSiBrillo{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.g .g-sibig{background-size:100% 100% !important}}
 .g-cap-sec{padding:64px 0 24px;background:#FFFFFF}
 .g-pild-w{position:sticky;top:80px;z-index:20;display:flex;justify-content:center;margin:28px 0 8px;pointer-events:none}
 .g-pild{position:relative;display:grid;grid-template-columns:repeat(3,auto);padding:4px;border-radius:999px;background:#FFFFFF;border:1px solid var(--linea);box-shadow:0 10px 30px -12px rgba(7,44,59,.28);pointer-events:auto}
@@ -345,7 +346,7 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 .g-btn--claro{background:transparent;color:#FFFFFF;border:1.5px solid rgba(255,255,255,.35)}
 .g-btn--claro:hover{color:#FFFFFF}
 .g-h1 .g-sibig{font-size:1.18em}
-.g-hero .g-sibig{background:linear-gradient(100deg,#4FB8E0 0%,#8FDDF5 30%,#E2F6FD 50%,#8FDDF5 70%,#4FB8E0 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.g-hero .g-sibig{animation:gSiBrillo 9s ease-in-out infinite;background:linear-gradient(100deg,#4FB8E0 0%,#8FDDF5 32%,#B8EAF9 50%,#8FDDF5 68%,#4FB8E0 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .g-sec{padding:72px 0 56px;background:#FFFFFF}
 .g-sec--gris{background:var(--gris)}
 .g-sec--pegado{padding-top:0}
@@ -848,12 +849,21 @@ a{color:#0E4A62}a:hover{color:#072C3B}
 .d-pasos-nav button b{display:none}
 .g-sibig{padding-bottom:.14em;margin-bottom:-.08em;line-height:1.12 !important}
 
+
+/* Marca v3 (Prototipo 3, 16-dic-2026): el símbolo es más alto que el logo anterior, así que el alto sube para que la palabra se lea igual */
+.g-bar-in img{height:26px}
+.d-logo img{height:32px}
+.g-firma img{height:14px}
+.g-pie img{height:30px}
+.d-pie-g img{height:32px;width:auto}
+.g-si-iso{display:block;width:100px;height:88px;margin:0 auto 28px}
+.g-hero .g-si-iso{margin-left:0}
 </style>
 </helmet>
 <div class="g d g-sin-anim" id="g-raiz">
   <header class="d-nav" id="d-nav">
     <div class="d-nav-in">
-      <a class="d-logo" href="/" aria-label="Guidelia, inicio"><img src="/img/logo-guidelia-sobre-oscuro.svg" alt="Guidelia"></a>
+      <a class="d-logo" href="/" aria-label="Guidelia, inicio"><img src="/img/p3-logo-claro.svg" alt="Guidelia"></a>
       <nav class="d-links" aria-label="Secciones">
         <a href="/producto/">Producto</a>
         <a href="/shopping-intelligence/" aria-current="page">Shopping Intelligence</a>
@@ -869,6 +879,7 @@ a{color:#0E4A62}a:hover{color:#072C3B}
       <div class="g-in">
         <div class="d-hero">
           <div class="d-hero-txt">
+            <img class="g-si-iso" src="/img/p3-si-animado-claro.svg" alt="" width="100" height="88">
             <h1 class="g-h1">Te presentamos <span class="g-sibig">Shopping Intelligence</span></h1>
             <p class="g-baj">El asesor es la puerta. Shopping Intelligence es lo que hace mejor a tu tienda cada mes: convierte cada conversación con tus compradores en ventas y en una experiencia de compra más simple.</p>
             <div class="d-btns">
@@ -1086,7 +1097,7 @@ a{color:#0E4A62}a:hover{color:#072C3B}
     <div class="g-in">
       <div class="d-pie-g">
         <div>
-          <img src="/img/logo-guidelia-sobre-oscuro.svg" alt="Guidelia">
+          <img src="/img/p3-logo-claro.svg" alt="Guidelia">
           <p>Guidelia es un asesor de compras con IA para tiendas online. Atiende a cada comprador dentro de tu tienda, responde con tu catálogo real, recomienda productos y los suma al carrito, a cualquier hora. Lo que no sabe lo deriva a tu equipo, y cada conversación queda en tu panel.</p>
         </div>
         <nav aria-label="Producto"><h4>Producto</h4><a href="/producto/">El asesor</a><a href="/shopping-intelligence/">Shopping Intelligence</a><a href="/planes/">Planes</a><a href="/planes/#calculadora">Calculadora</a></nav>
